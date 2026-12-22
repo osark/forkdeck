@@ -247,7 +247,7 @@
 - [x] T101 Make the list of items that only the user can check (focus, icon, the walk).
 - [x] T102 Ask the user to run quickstart.md section 5 and to walk one session in the installed app. Record the answer in this file. Answer (2026-12-22, relayed by the coordinator): the user accepted the installed app and approved the deletion of the Go, Svelte, and Node source on this branch.
 - [ ] T103 If the user asks the agent to install, do quickstart.md section 5: hashes of the old directory before and after, `list` comparison, second install.
-- [ ] T104 Select the Forkdeck icon with the user, or record that the user did it (US3).
+- [X] T104 Select the Forkdeck icon with the user, or record that the user did it (US3). The user supplied `logo.jpeg`; the vector files are in `packaging/brand/`.
 - [x] T105 After acceptance only: delete `cmd/`, `internal/`, `web/`, `skill/`, `schema/`, `go.mod`, and `.nvmrc` with `git rm`. Keep `testdata/`, the walk goldens, `specs/`, and `bin/`.
 - [x] T106 After acceptance only: remove the `parity` and `go-test` targets, `tests/parity.rs`, and the Go and Node lines in `.gitignore` except `bin/`. Run `make test` and `make build`. Make sure that `bin/decidemux` exists. Commit.
 

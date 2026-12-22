@@ -110,9 +110,7 @@ pub fn AppBar(
     view! {
         <header class="fd-app-bar bar">
             <div class="brand">
-                <span class="mark">
-                    <Icon name="mark" size=20 />
-                </span>
+                <img class="mark" src="/favicon.svg" width="40" height="40" alt="" />
                 <h1 title=title>{title}</h1>
             </div>
 

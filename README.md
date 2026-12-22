@@ -49,6 +49,31 @@ To install in a different place, set `FORKDECK_INSTALL_PREFIX`.
 
 Make sure that `~/.local/bin` is on your `PATH`.
 
+## How to use
+
+### Forkdeck
+
+In Claude Code, say "forkdeck" when a session has many open decisions. The `forkdeck` skill opens them in a window.
+To open the newest session again, run `forkdeck app` or use the desktop icon.
+
+### Skills
+
+`skills/` holds two optional Claude Code skills:
+
+- `decision-walkthrough` takes you through a long list of decisions, one item at a time. It records each answer in a ledger.
+  To start it, say "walk me through the decisions".
+- `interview-me` interviews you and writes an enhanced prompt. It uses the Forkdeck window, or chat if Forkdeck is not installed.
+  To start it, say "interview me".
+
+To install them for your user, run these commands from the repo root:
+
+```sh
+mkdir -p ~/.claude/skills
+cp -r skills/decision-walkthrough skills/interview-me ~/.claude/skills/
+```
+
+CAUTION: If a skill with the same name exists, this command overwrites its files. Keep a copy of your changes first.
+
 ## Remove the old decidemux install
 
 Do these steps only after you complete a session in Forkdeck and accept the result.
@@ -89,18 +114,3 @@ Forkdeck keeps the sessions in `~/.local/share/forkdeck`. To use a different dir
 
 Forkdeck uses the Apache License 2.0. See `LICENSE`.
 
-## Claude Code skills
-
-`skills/` holds two optional skills:
-
-- `decision-walkthrough` takes you through a long list of decisions, one item at a time. It records each answer in a ledger.
-- `interview-me` interviews you and writes an enhanced prompt. It uses the Forkdeck window, or chat if Forkdeck is not installed.
-
-To install them for your user, run these commands from the repo root:
-
-```sh
-mkdir -p ~/.claude/skills
-cp -r skills/decision-walkthrough skills/interview-me ~/.claude/skills/
-```
-
-CAUTION: If a skill with the same name exists, this command overwrites its files. Keep a copy of your changes first.

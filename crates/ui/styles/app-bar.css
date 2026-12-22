@@ -20,14 +20,7 @@
     min-width: 0;
   }
   .mark {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
     flex: none;
-    border-radius: var(--r-md);
-    background: var(--md-primary-container);
-    color: var(--md-on-primary-container);
   }
   h1 {
     margin: 0;
