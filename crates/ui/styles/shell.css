@@ -1,0 +1,131 @@
+/* The styles of web/src/App.svelte. */
+.fd-shell {
+  .shell {
+    display: block;
+  }
+  .scrim,
+  .handle {
+    display: none;
+  }
+  :where(.shell) > .sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    height: min(78dvh, 680px);
+    padding-top: var(--s2);
+    background: var(--md-surface-container-low);
+    border-radius: 28px 28px 0 0;
+    box-shadow: var(--elev-3);
+  }
+  :where(.shell) > .sheet .panel {
+    border-radius: 28px 28px 0 0;
+    padding-top: var(--s2);
+  }
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 24;
+    background: color-mix(in srgb, var(--md-scrim) 32%, transparent);
+  }
+  .handle {
+    display: block;
+    width: 32px;
+    height: 4px;
+    margin: 0 auto;
+    border-radius: 2px;
+    background: var(--md-outline);
+    opacity: 0.6;
+  }
+  @media (min-width: 1200px) {
+    .shell.withsheet {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: var(--s4);
+      padding-right: var(--s4);
+      align-items: start;
+    }
+    .scrim,
+    .handle {
+      display: none;
+    }
+    :where(.shell) > .sheet {
+      position: sticky;
+      top: calc(var(--appbar-h) + var(--rail-h) + var(--s3));
+      bottom: auto;
+      left: auto;
+      right: auto;
+      z-index: 5;
+      height: calc(100dvh - var(--appbar-h) - var(--rail-h) - 2 * var(--s3));
+      padding-top: 0;
+      border-radius: var(--r-xl);
+      box-shadow: none;
+    }
+    :where(.shell) > .sheet .panel {
+      border-radius: var(--r-xl);
+      padding-top: var(--s4);
+    }
+  }
+  main {
+    padding: var(--s5) var(--s5) var(--s5);
+    max-width: calc(65rem + 2 * var(--s5));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s5);
+  }
+  main:focus {
+    outline: none;
+  }
+  .skip {
+    position: absolute;
+    left: var(--s2);
+    top: -4rem;
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    padding: var(--s2) var(--s4);
+    border-radius: var(--r-full);
+    z-index: 50;
+  }
+  .skip:focus {
+    top: var(--s2);
+  }
+  .fatal code {
+    font-family: var(--mono);
+  }
+  .fatal {
+    background: var(--md-error-container);
+    color: var(--md-on-error-container);
+    border-radius: var(--r-md);
+    padding: var(--s4) var(--s5);
+    max-width: var(--measure);
+  }
+  .hint {
+    font-size: var(--fs-sm);
+    text-align: center;
+  }
+  .chord {
+    position: fixed;
+    left: 50%;
+    bottom: var(--s5);
+    transform: translateX(-50%);
+    background: var(--md-inverse-surface);
+    color: var(--md-inverse-on-surface);
+    border-radius: var(--r-xs);
+    box-shadow: var(--elev-3);
+    padding: var(--s3) var(--s5);
+    z-index: 30;
+  }
+  @media (max-width: 839px) {
+    main {
+      padding: var(--s5) var(--s4) var(--s7);
+    }
+  }
+}
+
+/* For a component that has no single root element. */
+.fd-contents {
+  display: contents;
+}

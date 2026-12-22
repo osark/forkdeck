@@ -1,0 +1,7 @@
+/* The styles of web/src/components/icons/Icon.svelte. */
+.fd-icon {
+  &:is(svg) {
+    flex: none;
+    display: block;
+  }
+}

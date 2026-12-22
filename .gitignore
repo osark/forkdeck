@@ -1,0 +1,11 @@
+bin/
+# Untracked leftovers of the deleted Go app. Remove these lines after you delete the directories.
+internal/webdist/dist/
+web/node_modules/
+target/
+crates/ui/dist/
+dist/
+crates/forkdeck/gen/
+# Local tool state
+.specify/
+.claude/

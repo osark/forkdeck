@@ -1,0 +1,535 @@
+{
+  "schema": "decidemux/v1",
+  "title": "Phase 1 (Pilot) proposed items",
+  "input": "pilot-plan-v2.pdf",
+  "ticket": "none",
+  "mode": "triage",
+  "author": "the owner",
+  "decisions": [
+    {
+      "id": "D01",
+      "title": "Renewal rule",
+      "statement": "record every renewal that a member asks for",
+      "sources": [
+        "pilot-plan-v2.pdf section 2 step 2",
+        "review note item 2"
+      ],
+      "kind": "decision",
+      "tier": "T3",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Every renewal request",
+          "summary": "Record each request. Narrowing later is easy.",
+          "blast_radius": [
+            {
+              "row": "Rows per day",
+              "text": "Up to about 30.",
+              "tag": "estimated"
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy",
+          "recommended": true,
+          "against": "Up to about 30 rows a day against the 10-minute upkeep limit."
+        },
+        {
+          "key": "B",
+          "label": "Only renewals after the due date",
+          "summary": "Hides early requests that show demand.",
+          "blast_radius": [
+            {
+              "row": "Rows per day",
+              "text": "Few.",
+              "tag": "estimated"
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "C",
+          "label": "Only renewals at the front desk",
+          "summary": "Loses web and phone requests.",
+          "blast_radius": [
+            {
+              "row": "Rows per day",
+              "text": "Some.",
+              "tag": "estimated"
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "D",
+          "label": "Defer",
+          "summary": "Blocks the first day.",
+          "blast_radius": [
+            {
+              "row": "Rows per day",
+              "text": "None.",
+              "tag": "estimated"
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "origin_note": "review round",
+      "evidence": "A count of one sample week found 12 renewal requests a day.",
+      "glossary": [
+        {
+          "term": "renewal",
+          "definition": "A request to keep a borrowed book for more time."
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Overflow fallback",
+      "statement": "sample the records when rows exceed the upkeep limit",
+      "sources": [
+        "planning meeting only"
+      ],
+      "kind": "decision",
+      "tier": "T3",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Accept the proposal",
+          "summary": "Use the proposal as written.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Change the proposal",
+          "summary": "Use a changed version of the proposal.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Medium."
+            },
+            {
+              "row": "Undo",
+              "text": "Costly."
+            }
+          ],
+          "reversibility": "costly"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D01",
+          "on": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "New record fields",
+      "statement": "add Branch and Channel fields to the record",
+      "sources": [
+        "review note item 3"
+      ],
+      "kind": "decision",
+      "tier": "T3",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Accept the proposal",
+          "summary": "Use the proposal as written.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Change the proposal",
+          "summary": "Use a changed version of the proposal.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Medium."
+            },
+            {
+              "row": "Undo",
+              "text": "Costly."
+            }
+          ],
+          "reversibility": "costly"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D01"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "Return date source",
+      "statement": "read return dates from the catalog",
+      "sources": [
+        "review note item 4b"
+      ],
+      "kind": "decision",
+      "tier": "T3",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Accept the proposal",
+          "summary": "Use the proposal as written.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Change the proposal",
+          "summary": "Use a changed version of the proposal.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Medium."
+            },
+            {
+              "row": "Undo",
+              "text": "Costly."
+            }
+          ],
+          "reversibility": "costly"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "Who adds rows",
+      "statement": "let the kiosk add rows to the loan record",
+      "sources": [
+        "volunteer-handbook.md"
+      ],
+      "kind": "decision",
+      "tier": "T3",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Accept the proposal",
+          "summary": "Use the proposal as written.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Change the proposal",
+          "summary": "Use a changed version of the proposal.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Medium."
+            },
+            {
+              "row": "Undo",
+              "text": "Costly."
+            }
+          ],
+          "reversibility": "costly"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "Lost book: record and notice",
+      "statement": "write a lost book to the record and the notice list",
+      "sources": [
+        "pilot-plan-v2.pdf section 2 steps 1 and 3"
+      ],
+      "kind": "decision",
+      "tier": "T3",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Accept the proposal",
+          "summary": "Use the proposal as written.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Change the proposal",
+          "summary": "Use a changed version of the proposal.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Medium."
+            },
+            {
+              "row": "Undo",
+              "text": "Costly."
+            }
+          ],
+          "reversibility": "costly"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D03"
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "title": "Exit rule",
+      "statement": "end Phase 1 after 10 opening days",
+      "sources": [
+        "pilot/README.md"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Accept the proposal",
+          "summary": "Use the proposal as written.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Change the proposal",
+          "summary": "Use a changed version of the proposal.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Medium."
+            },
+            {
+              "row": "Undo",
+              "text": "Costly."
+            }
+          ],
+          "reversibility": "costly"
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "title": "Channel values",
+      "statement": "use four channel values",
+      "sources": [
+        "pilot-plan-v2.pdf record table"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Accept the proposal",
+          "summary": "Use the proposal as written.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Change the proposal",
+          "summary": "Use a changed version of the proposal.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Medium."
+            },
+            {
+              "row": "Undo",
+              "text": "Costly."
+            }
+          ],
+          "reversibility": "costly"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D03"
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "title": "Visitor counts",
+      "statement": "count visitors each day",
+      "sources": [
+        "review note item 3"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Accept the proposal",
+          "summary": "Use the proposal as written.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Change the proposal",
+          "summary": "Use a changed version of the proposal.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Medium."
+            },
+            {
+              "row": "Undo",
+              "text": "Costly."
+            }
+          ],
+          "reversibility": "costly"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D07"
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "title": "Hold numbers",
+      "statement": "count held books each day",
+      "sources": [
+        "pilot-plan-v2.pdf section 3 step 3"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Accept the proposal",
+          "summary": "Use the proposal as written.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Change the proposal",
+          "summary": "Use a changed version of the proposal.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Medium."
+            },
+            {
+              "row": "Undo",
+              "text": "Costly."
+            }
+          ],
+          "reversibility": "costly"
+        }
+      ]
+    }
+  ]
+}

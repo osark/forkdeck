@@ -1,0 +1,28 @@
+/* The styles of web/src/components/ClosedBanner.svelte. */
+.fd-closed-banner {
+  &.closed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s3) var(--s4);
+    padding: var(--s3) var(--s4);
+    background: var(--md-surface-container-high);
+    border-radius: var(--r-md);
+  }
+  .chip-closed {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    height: 32px;
+    padding: 0 var(--s3);
+    border-radius: var(--r-sm);
+    background: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+  p {
+    margin: 0;
+    color: var(--md-on-surface-variant);
+  }
+}

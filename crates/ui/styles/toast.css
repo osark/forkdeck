@@ -1,0 +1,57 @@
+/* The styles of web/src/components/Toast.svelte. */
+.fd-toast {
+  &.snacks {
+    position: fixed;
+    left: 50%;
+    bottom: var(--snack-bottom, var(--s5));
+    transform: translateX(-50%);
+    display: grid;
+    gap: var(--s2);
+    width: min(560px, calc(100vw - 2 * var(--s4)));
+    z-index: 40;
+    pointer-events: none;
+  }
+  .snack {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    min-height: 48px;
+    padding: var(--s1) var(--s1) var(--s1) var(--s4);
+    background: var(--md-inverse-surface);
+    color: var(--md-inverse-on-surface);
+    border-radius: var(--r-xs);
+    box-shadow: var(--elev-3);
+    font-size: var(--fs-sm);
+    animation: snack-in var(--dur-long) var(--ease) 1;
+  }
+  .msg {
+    flex: 1;
+    padding: var(--s2) 0;
+  }
+  .snack button {
+    color: var(--md-inverse-primary);
+    border: none;
+    border-radius: var(--r-full);
+  }
+  .undo {
+    padding: 0 var(--s3);
+    min-height: 48px;
+  }
+  .close {
+    width: 48px;
+    min-height: 48px;
+    padding: 0;
+    color: var(--md-inverse-on-surface) !important;
+  }
+}
+@keyframes snack-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }

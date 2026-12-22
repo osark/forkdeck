@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Forkdeck
+Comment=Answer a list of decisions one at a time
+Exec=forkdeck app
+Icon=net.arkdev.Forkdeck
+Terminal=false
+Categories=Development;
+StartupWMClass=net.arkdev.Forkdeck
+X-Forkdeck-Managed=true

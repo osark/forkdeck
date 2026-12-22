@@ -1,0 +1,151 @@
+#!/usr/bin/env bash
+# Installs Forkdeck for this user (specs/002-rust-rebuild/contracts/package.md).
+# Usage: install [BUNDLE]. It needs no administrator rights and no network.
+set -euo pipefail
+shopt -s nullglob
+
+# die CODE MESSAGE
+die() {
+    printf 'error: %s\n' "$2" >&2
+    exit "$1"
+}
+
+[ "$#" -le 1 ] || die 2 'usage: install [BUNDLE]'
+if [ "$#" -eq 1 ]; then
+    bundle=$1
+else
+    bundle=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+fi
+prefix=${FORKDECK_INSTALL_PREFIX:-${HOME:+$HOME/.local}}
+share=${XDG_DATA_HOME:-$prefix/share}
+data=${FORKDECK_DATA_DIR:-$share/forkdeck}
+old_data=${DECIDEMUX_DATA_DIR:-$share/decidemux}
+claude=${CLAUDE_CONFIG_DIR:-${HOME:+$HOME/.claude}}
+
+# Step 1: the paths.
+for path in "$bundle" "$prefix" "$share" "$data" "$old_data" "$claude"; do
+    [[ $path == /* && $path != *$'\n'* && $path != *$'\r'* ]] ||
+        die 2 "path is not absolute, or has a line break: '$path'"
+done
+
+# Step 2: the bundle.
+desktop_file=share/applications/net.arkdev.Forkdeck.desktop
+icon_file=share/icons/hicolor/scalable/apps/net.arkdev.Forkdeck.svg
+skill_file=share/forkdeck/skill/SKILL.md
+for file in .forkdeck-bundle .forkdeck-release bin/forkdeck install \
+    "$desktop_file" "$icon_file" "$skill_file"; do
+    [ -f "$bundle/$file" ] || die 2 "the bundle is not complete: $bundle/$file is missing"
+done
+[ -x "$bundle/bin/forkdeck" ] || die 2 "the bundle is not complete: $bundle/bin/forkdeck cannot run"
+
+# Step 3: the libraries of the binary.
+libraries=$(ldd "$bundle/bin/forkdeck" 2>&1 || true)
+missing=$(grep 'not found' <<<"$libraries" || true)
+[ -z "$missing" ] || die 2 "the system does not have these libraries:"$'\n'"$missing"
+
+# Step 4: the owner of each target.
+app=$prefix/lib/forkdeck
+link=$prefix/bin/forkdeck
+desktop=$share/applications/net.arkdev.Forkdeck.desktop
+icon=$share/icons/hicolor/scalable/apps/net.arkdev.Forkdeck.svg
+skill=$claude/skills/forkdeck/SKILL.md
+
+exists() { [ -e "$1" ] || [ -L "$1" ]; }
+plain_file() { [ -f "$1" ] && [ ! -L "$1" ]; }
+has_line() { plain_file "$1" && grep -qxF -- "$2" "$1"; }
+foreign() { die 1 "Forkdeck does not own $1. Nothing changed."; }
+
+if exists "$app"; then
+    [ -d "$app" ] && [ ! -L "$app" ] && [ -f "$app/.forkdeck-bundle" ] || foreign "$app"
+fi
+if exists "$link"; then
+    [ -L "$link" ] && [ "$(readlink -- "$link")" = "$app/bin/forkdeck" ] || foreign "$link"
+fi
+if exists "$desktop"; then
+    has_line "$desktop" 'X-Forkdeck-Managed=true' || foreign "$desktop"
+fi
+if exists "$icon"; then
+    plain_file "$icon" &&
+        { has_line "$desktop" 'X-Forkdeck-Managed=true' || cmp -s -- "$icon" "$bundle/$icon_file"; } ||
+        foreign "$icon"
+fi
+if exists "$skill"; then
+    has_line "$skill" '<!-- forkdeck-managed -->' || foreign "$skill"
+fi
+
+# Step 5: the app. The old app stays until the new one is in place.
+mkdir -p -- "$prefix/lib" "$prefix/bin" "${desktop%/*}" "${icon%/*}" "${skill%/*}"
+stage=$(mktemp -d "$prefix/lib/.forkdeck-stage.XXXXXX")
+trap 'rm -rf -- "$stage"' EXIT
+mkdir -- "$stage/new"
+for item in .forkdeck-bundle .forkdeck-release bin install share; do
+    cp -a -- "$bundle/$item" "$stage/new/"
+done
+if exists "$app"; then
+    mv -T -- "$app" "$stage/old"
+fi
+if ! mv -T -- "$stage/new" "$app"; then
+    if [ -d "$stage/old" ]; then
+        mv -T -- "$stage/old" "$app"
+    fi
+    die 1 "cannot move the new app to $app"
+fi
+
+# Step 6: the link, the desktop entry, the icon, and the skill file.
+ln -sfn -- "$app/bin/forkdeck" "$link"
+
+# The quoting rules of the desktop entry specification for one Exec argument.
+exec_path=$app/bin/forkdeck
+bs='\'
+exec_path=${exec_path//"$bs"/"$bs$bs$bs$bs"}
+for char in '"' '`' '$'; do
+    exec_path=${exec_path//"$char"/"$bs$bs$char"}
+done
+exec_path=${exec_path//%/%%}
+while IFS= read -r line; do
+    if [[ $line == Exec=* ]]; then
+        line="Exec=\"$exec_path\" app"
+    fi
+    printf '%s\n' "$line"
+done <"$bundle/$desktop_file" >"$stage/desktop"
+chmod 644 "$stage/desktop"
+mv -f -- "$stage/desktop" "$desktop"
+install -m 644 -- "$bundle/$icon_file" "$icon"
+install -m 644 -- "$bundle/$skill_file" "$skill"
+
+# Step 7: the old sessions. This part never writes to the old directory.
+copied=0
+damaged=()
+failed=()
+old=$old_data/sessions
+new=$data/sessions
+if [ -d "$old" ] && ! [ "$old" -ef "$new" ]; then
+    (umask 077 && mkdir -p -- "$new")
+    rm -rf -- "$new"/.import-*
+    for source in "$old"/*/; do
+        source=${source%/}
+        [ ! -L "$source" ] || continue
+        id=${source##*/}
+        ! exists "$new/$id" || continue
+        part=$new/.import-$id
+        if ! { cp -a -- "$source" "$part" && mv -T -- "$part" "$new/$id"; }; then
+            chmod -R u+rwx -- "$part" 2>/dev/null || true
+            rm -rf -- "$part"
+            failed+=("$id")
+            continue
+        fi
+        copied=$((copied + 1))
+        FORKDECK_DATA_DIR=$data "$app/bin/forkdeck" show "$id" >/dev/null 2>&1 </dev/null ||
+            damaged+=("$id")
+    done
+fi
+
+# Step 8: the result.
+printf 'installed: %s\n' "$app/bin/forkdeck"
+printf 'copied sessions: %s\n' "$copied"
+for id in "${damaged[@]}"; do
+    printf 'damaged session (the copy is kept): %s\n' "$id"
+done
+for id in "${failed[@]}"; do
+    printf 'session not copied: %s\n' "$id"
+done

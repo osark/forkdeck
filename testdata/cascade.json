@@ -1,0 +1,335 @@
+{
+  "schema": "decidemux/v1",
+  "title": "Cascade fixture",
+  "input": "fixture",
+  "decisions": [
+    {
+      "id": "D01",
+      "title": "Root choice",
+      "statement": "Pick the root option.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T1",
+      "origin": "user-decided",
+      "options": [
+        {
+          "key": "A",
+          "label": "Root A",
+          "summary": "A implies D03 option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy",
+          "implies": [
+            {
+              "id": "D03",
+              "option": "B"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "label": "Root B",
+          "summary": "B implies D03 option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy",
+          "implies": [
+            {
+              "id": "D03",
+              "option": "A"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "label": "Root C",
+          "summary": "C makes D02 irrelevant.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Needs root A",
+      "statement": "This item only matters if D01 is A.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T1",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Two A",
+          "summary": "A implies D03 option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy",
+          "implies": [
+            {
+              "id": "D03",
+              "option": "A"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "label": "Two B",
+          "summary": "B has no effect.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D01",
+          "on": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "Implied target",
+      "statement": "This item receives implications.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Three A",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Three B",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "One-way item",
+      "statement": "Drop the old table.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T3",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Keep the table",
+          "summary": "Keep it.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Drop the table",
+          "summary": "Drop it.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "one-way",
+          "irreversible": [
+            "The table is dropped."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "Moot spreads",
+      "statement": "This item needs D02 option A.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Five A",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Five B",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D02",
+          "on": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "Plain dependent",
+      "statement": "This item depends on D04 with no option filter.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Six A",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Six B",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D04"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+/* The styles of web/src/components/DeferForm.svelte. */
+.fd-defer-form {
+  form {
+    display: grid;
+    gap: var(--s3);
+  }
+  label {
+    display: grid;
+    gap: var(--s2);
+    font-weight: 500;
+    color: var(--md-on-surface);
+  }
+  input.bad {
+    border-color: var(--md-error);
+  }
+  .err {
+    display: flex;
+    align-items: center;
+    gap: var(--s1);
+    margin: 0;
+    color: var(--md-error);
+  }
+}

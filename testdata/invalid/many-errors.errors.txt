@@ -1,0 +1,2 @@
+D01.options[1].key: want B, got C
+D02.glossary[0].term: "zzz" is not in statement or why

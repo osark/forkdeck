@@ -1,0 +1,7 @@
+# Fixed file names and no inline script (research.md R6).
+[build]
+target = "index.html"
+dist = "dist"
+filehash = false
+inject_scripts = false
+public_url = "/assets/"

@@ -1,0 +1,71 @@
+/* The styles of web/src/components/Glossary.svelte. */
+.fd-glossary {
+  /* The mark is a dotted underline, so it does not rely on color alone. */
+  .term {
+    display: inline;
+    min-height: 0;
+    height: auto;
+    padding: 0 1px;
+    margin: 0;
+    border: none;
+    border-bottom: 2px dotted var(--md-primary);
+    border-radius: 2px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: help;
+    overflow-wrap: anywhere;
+  }
+  .term:focus-visible {
+    outline: 2px solid var(--md-primary);
+    outline-offset: 1px;
+  }
+  .term:hover {
+    background: color-mix(in srgb, var(--md-primary) 10%, transparent);
+  }
+  .pop {
+    position: fixed;
+    z-index: 35;
+    width: min(296px, calc(100vw - 16px));
+    padding: var(--s4);
+    border-radius: var(--r-md);
+    background: var(--md-surface-container-high);
+    color: var(--md-on-surface);
+    box-shadow: var(--elev-3);
+    font-size: var(--fs-base);
+    line-height: 1.4;
+    white-space: normal;
+  }
+  .pop p {
+    margin: 0;
+  }
+  .ttl {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    font-weight: 600;
+    color: var(--md-primary);
+    margin-bottom: var(--s2) !important;
+  }
+  .row button svg {
+    color: inherit !important;
+  }
+  .def {
+    margin-bottom: var(--s3) !important;
+    font-size: var(--fs-sm);
+  }
+  .row {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--s2);
+    flex-wrap: wrap;
+  }
+  .row button {
+    min-height: 36px;
+    padding: 0 var(--s4);
+  }
+  .row .text {
+    border: none;
+  }
+}

@@ -1,0 +1,510 @@
+{
+  "schema": "decidemux/v1",
+  "title": "Build pipeline for the sample app",
+  "input": "chat of 2026-03-02",
+  "ticket": "missing",
+  "mode": "all-one-by-one",
+  "author": "the user",
+  "decisions": [
+    {
+      "id": "D01",
+      "title": "Cache by job",
+      "statement": "Add dependency caching for builds over about 300 seconds.",
+      "sources": [
+        "chat, point 1"
+      ],
+      "kind": "decision",
+      "tier": "T3",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "No cache, full install",
+          "summary": "Option: No cache, full install.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Cache above 60 MB",
+          "summary": "Option: Cache above 60 MB.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "C",
+          "label": "Cache above 300 seconds",
+          "summary": "Option: Cache above 300 seconds.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "D",
+          "label": "Defer",
+          "summary": "Blocks the walkthrough.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D05",
+          "on": [
+            "B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Early test runs",
+      "statement": "Run tests early only for modules whose upstream modules build.",
+      "sources": [
+        "chat, point 2"
+      ],
+      "kind": "decision",
+      "tier": "T3",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Background job, no runner",
+          "summary": "Option: Background job, no runner.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Inline only",
+          "summary": "Option: Inline only.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "C",
+          "label": "Early runs on a runner",
+          "summary": "Option: Early runs on a runner.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "D",
+          "label": "Defer",
+          "summary": "Blocks the walkthrough.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D05",
+          "on": [
+            "B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "Review of release steps",
+      "statement": "A second reviewer gets the diff and the logs, but not the author notes.",
+      "sources": [
+        "chat, point 3"
+      ],
+      "kind": "decision",
+      "tier": "T3",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Blind second review",
+          "summary": "Option: Blind second review.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Checklist line, no reviewer",
+          "summary": "Option: Checklist line, no reviewer.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "C",
+          "label": "No second review",
+          "summary": "Option: No second review.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "D",
+          "label": "Defer",
+          "summary": "Blocks the walkthrough.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D05",
+          "on": [
+            "B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "Retry and resume rule",
+      "statement": "Retry a failed job at a set limit and resume from the last step.",
+      "sources": [
+        "chat, point 4"
+      ],
+      "kind": "decision",
+      "tier": "T3",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Manual retry, no number",
+          "summary": "Option: Manual retry, no number.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Retry up to 3 times",
+          "summary": "Option: Retry up to 3 times.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "C",
+          "label": "No rule",
+          "summary": "Option: No rule.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "D",
+          "label": "Defer",
+          "summary": "Blocks the walkthrough.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "Runner source",
+      "statement": "Create no new runner images. Reuse the lint and test images.",
+      "sources": [
+        "chat, point 5"
+      ],
+      "kind": "decision",
+      "tier": "T3",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Reuse images + fallback",
+          "summary": "Option: Reuse images + fallback.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Create own images",
+          "summary": "Option: Create own images.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "C",
+          "label": "No containers",
+          "summary": "Option: No containers.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "D",
+          "label": "Defer",
+          "summary": "Blocks the walkthrough.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "Runner: place, size, access",
+      "statement": "Decide the place, size, and access of the one runner.",
+      "sources": [
+        "opened by D05 and D03"
+      ],
+      "kind": "decision",
+      "tier": "T3",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Shared, large, read-only",
+          "summary": "Option: Shared, large, read-only.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Shared, small, read-only",
+          "summary": "Option: Shared, small, read-only.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "C",
+          "label": "Project runner, large",
+          "summary": "Option: Project runner, large.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "D",
+          "label": "Defer",
+          "summary": "Blocks the walkthrough.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D05",
+          "on": [
+            "B"
+          ]
+        },
+        {
+          "id": "D03",
+          "on": [
+            "A"
+          ]
+        }
+      ]
+    }
+  ]
+}

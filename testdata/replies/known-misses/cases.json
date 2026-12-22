@@ -1,0 +1,15 @@
+{
+  "note": "R11 known misses. The check cannot catch these. They are not part of the SC-006 count.",
+  "options": [
+    {"key": "A", "label": "Local file"},
+    {"key": "B", "label": "Managed database"},
+    {"key": "C", "label": "Hosted log service"}
+  ],
+  "cases": [
+    {"name": "lopsided-framing", "reply": "A has no real cost. B breaks the build.", "flag": "none", "why": "no keyword"},
+    {"name": "advice-across-sentences", "reply": "Speed matters most here. A is the fast one.", "flag": "none", "why": "advice spans two sentences"},
+    {"name": "paraphrase", "reply": "The cheap one is the one that keeps files on each machine.", "flag": "none", "why": "no key and no label"},
+    {"name": "outside-options", "reply": "Do neither. Write a test first.", "flag": "none", "why": "choice outside the options"},
+    {"name": "other-language", "reply": "Je conseille la base de données gérée.", "flag": "none", "why": "not English"}
+  ]
+}

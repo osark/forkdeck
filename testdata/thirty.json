@@ -1,0 +1,1480 @@
+{
+  "schema": "decidemux/v1",
+  "title": "Thirty items, four levels",
+  "input": "fixture",
+  "decisions": [
+    {
+      "id": "D01",
+      "title": "Item D01",
+      "statement": "Decide item D01.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D01",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D01",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Item D02",
+      "statement": "Decide item D02.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D02",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D02",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "Item D03",
+      "statement": "Decide item D03.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D03",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D03",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "Item D04",
+      "statement": "Decide item D04.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D04",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D04",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "Item D05",
+      "statement": "Decide item D05.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D05",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D05",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "Item D06",
+      "statement": "Decide item D06.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D06",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D06",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "title": "Item D07",
+      "statement": "Decide item D07.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D07",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D07",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D01"
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "title": "Item D08",
+      "statement": "Decide item D08.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D08",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D08",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D02"
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "title": "Item D09",
+      "statement": "Decide item D09.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D09",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D09",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D03"
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "title": "Item D10",
+      "statement": "Decide item D10.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D10",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D10",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D04"
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "title": "Item D11",
+      "statement": "Decide item D11.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D11",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D11",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D05"
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "title": "Item D12",
+      "statement": "Decide item D12.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D12",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D12",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D06"
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "title": "Item D13",
+      "statement": "Decide item D13.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D13",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D13",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D01"
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "title": "Item D14",
+      "statement": "Decide item D14.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D14",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D14",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D02"
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "title": "Item D15",
+      "statement": "Decide item D15.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D15",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D15",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D03"
+        }
+      ]
+    },
+    {
+      "id": "D16",
+      "title": "Item D16",
+      "statement": "Decide item D16.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D16",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D16",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D04"
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "title": "Item D17",
+      "statement": "Decide item D17.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D17",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D17",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D07"
+        }
+      ]
+    },
+    {
+      "id": "D18",
+      "title": "Item D18",
+      "statement": "Decide item D18.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D18",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D18",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D08"
+        }
+      ]
+    },
+    {
+      "id": "D19",
+      "title": "Item D19",
+      "statement": "Decide item D19.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D19",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D19",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D09"
+        }
+      ]
+    },
+    {
+      "id": "D20",
+      "title": "Item D20",
+      "statement": "Decide item D20.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D20",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D20",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D10"
+        }
+      ]
+    },
+    {
+      "id": "D21",
+      "title": "Item D21",
+      "statement": "Decide item D21.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D21",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D21",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D11"
+        }
+      ]
+    },
+    {
+      "id": "D22",
+      "title": "Item D22",
+      "statement": "Decide item D22.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D22",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D22",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D12"
+        }
+      ]
+    },
+    {
+      "id": "D23",
+      "title": "Item D23",
+      "statement": "Decide item D23.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D23",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D23",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D13"
+        }
+      ]
+    },
+    {
+      "id": "D24",
+      "title": "Item D24",
+      "statement": "Decide item D24.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D24",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D24",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D14"
+        }
+      ]
+    },
+    {
+      "id": "D25",
+      "title": "Item D25",
+      "statement": "Decide item D25.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D25",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D25",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D17"
+        }
+      ]
+    },
+    {
+      "id": "D26",
+      "title": "Item D26",
+      "statement": "Decide item D26.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D26",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D26",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D18"
+        }
+      ]
+    },
+    {
+      "id": "D27",
+      "title": "Item D27",
+      "statement": "Decide item D27.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D27",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D27",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D19"
+        }
+      ]
+    },
+    {
+      "id": "D28",
+      "title": "Item D28",
+      "statement": "Decide item D28.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D28",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D28",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D20"
+        }
+      ]
+    },
+    {
+      "id": "D29",
+      "title": "Item D29",
+      "statement": "Decide item D29.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D29",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D29",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D21"
+        }
+      ]
+    },
+    {
+      "id": "D30",
+      "title": "Item D30",
+      "statement": "Decide item D30.",
+      "sources": [
+        "fixture"
+      ],
+      "kind": "decision",
+      "tier": "T2",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "A D30",
+          "summary": "Option A.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "B D30",
+          "summary": "Option B.",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small."
+            },
+            {
+              "row": "Undo",
+              "text": "Easy."
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "D22"
+        },
+        {
+          "id": "D01"
+        }
+      ]
+    }
+  ]
+}

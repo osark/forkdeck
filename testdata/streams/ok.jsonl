@@ -1,0 +1,8 @@
+{"type":"system","subtype":"hook_started","session_id":"hook-id"}
+{"type":"system","subtype":"init","session_id":"fork-1111","tools":["Glob","Grep","Read"]}
+{"type":"stream_event","event":{"type":"message_start"}}
+{"type":"stream_event","event":{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Option A keeps "}}}
+{"type":"stream_event","event":{"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"{}"}}}
+{"type":"stream_event","event":{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"files on each host. The choice is yours."}}}
+{"type":"assistant","message":{"content":[{"type":"text","text":"Option A keeps files on each host. The choice is yours."}]}}
+{"type":"result","subtype":"success","is_error":false,"result":"Option A keeps files on each host. The choice is yours.","session_id":"fork-1111"}

@@ -1,0 +1,80 @@
+/* The styles of web/src/components/StateCard.svelte. */
+.fd-state-card {
+  &.state {
+    display: grid;
+    justify-items: center;
+    gap: var(--s3);
+    text-align: center;
+    max-width: 32rem;
+    margin: var(--s7) auto;
+    padding: var(--s6) var(--s5);
+    background: var(--md-surface-container-low);
+    border-radius: var(--r-xl);
+  }
+  .badge {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--r-full);
+    background: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+  }
+  &.err .badge {
+    background: var(--md-error-container);
+    color: var(--md-on-error-container);
+  }
+  h1 {
+    margin: 0;
+    font-size: var(--fs-xl);
+    font-weight: 500;
+  }
+  p {
+    margin: 0;
+    color: var(--md-on-surface-variant);
+    max-width: 28rem;
+  }
+  .run {
+    margin-top: var(--s3);
+    font-size: var(--fs-sm);
+  }
+  .cmd {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    max-width: 100%;
+    padding: var(--s1) var(--s1) var(--s1) var(--s4);
+    background: var(--md-surface-container-highest);
+    border-radius: var(--r-md);
+  }
+  code {
+    font-family: var(--mono);
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  .saved {
+    font-size: var(--fs-sm);
+  }
+  .msg {
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+  }
+  .spin {
+    width: 28px;
+    height: 28px;
+    border: 3px solid var(--md-outline-variant);
+    border-top-color: var(--md-primary);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spin {
+      animation-duration: 3s;
+    }
+  }
+}
+@keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }

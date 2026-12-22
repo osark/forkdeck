@@ -1,0 +1,24 @@
+/* The styles of web/src/components/Shape.svelte. */
+.fd-shape {
+  &.shape {
+    flex: none;
+  }
+  &.pending,
+  &.decided,
+  &.implied {
+    color: var(--md-primary);
+  }
+  &.verified {
+    color: var(--md-success);
+  }
+  &.deferred,
+  &.stale {
+    color: var(--md-warning);
+  }
+  &.moot {
+    color: var(--md-on-surface-variant);
+  }
+  &.conflict {
+    color: var(--md-error);
+  }
+}

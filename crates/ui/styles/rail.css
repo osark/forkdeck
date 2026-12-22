@@ -1,0 +1,186 @@
+/* The styles of web/src/components/Rail.svelte. */
+.fd-rail {
+  &.rail {
+    position: sticky;
+    top: var(--appbar-h);
+    z-index: 9;
+    background: var(--md-surface);
+    border-bottom: 1px solid var(--md-outline-variant);
+    display: flex;
+    align-items: center;
+  }
+  .picker {
+    flex: none;
+    padding-left: var(--s2);
+  }
+  .menu {
+    position: absolute;
+    top: calc(100% + var(--s1));
+    left: var(--s2);
+    min-width: 15rem;
+    max-width: calc(100vw - 2 * var(--s2));
+    max-height: 60dvh;
+    overflow-y: auto;
+    padding: var(--s2) 0;
+    background: var(--md-surface-container);
+    border-radius: var(--r-md);
+    box-shadow: var(--elev-3);
+    z-index: 12;
+  }
+  .menu button {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    width: 100%;
+    min-height: 48px;
+    padding: 0 var(--s4);
+    border: none;
+    border-radius: 0;
+    background: none;
+    color: var(--md-on-surface);
+    text-align: left;
+  }
+  .menu .sum {
+    flex: 1;
+    color: var(--md-on-surface-variant);
+    font-size: var(--fs-sm);
+  }
+  .badge.zero {
+    background: var(--md-surface-container-highest);
+    color: var(--md-on-surface-variant);
+  }
+  .track {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    height: var(--rail-h);
+    padding: 0 var(--s5) 0 var(--s2);
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent, #000 var(--s4), #000 calc(100% - var(--s4)), transparent);
+    /* Leave room for the sticky group chip, so it never covers the current chip. */
+    scroll-padding: 0 var(--s5) 0 7rem;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .grp {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+  }
+  .chip.group {
+    position: sticky;
+    left: var(--s2);
+    z-index: 2;
+    box-shadow: 4px 0 6px -2px var(--md-surface);
+  }
+  .chip {
+    --shape-ink: var(--chip-bg);
+    --chip-bg: var(--md-surface-container-low);
+    flex: none;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 var(--s3) 0 var(--s2);
+    gap: var(--s1);
+    background: var(--chip-bg);
+    color: var(--md-on-surface);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: var(--r-sm);
+    font-size: var(--fs-sm);
+    transition:
+    background var(--dur-short) var(--ease),
+    max-width var(--dur-long) var(--ease);
+  }
+  .id {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .chip.current {
+    --chip-bg: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+    border-color: transparent;
+    padding-right: var(--s4);
+    box-shadow: var(--elev-1);
+  }
+  .ttl {
+    max-width: 22ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-left: var(--s1);
+  }
+  /* Use outline, not border: a border width change resizes the chip, shifts the row, and makes hover flicker. */
+  .chip.up {
+    outline: 2px dashed var(--md-primary);
+    outline-offset: -2px;
+  }
+  .chip.down {
+    outline: 2px dotted var(--md-warning);
+    outline-offset: -2px;
+  }
+  .chip[data-state='moot']:not(.current) .id {
+    color: var(--md-on-surface-variant);
+    text-decoration: line-through;
+  }
+  .chip.group {
+    --chip-bg: var(--md-surface-container);
+    padding: 0 var(--s3) 0 var(--s2);
+  }
+  .chip.group.open {
+    --chip-bg: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    border-color: transparent;
+  }
+  .chev {
+    display: grid;
+    transition: transform var(--dur-short) var(--ease);
+  }
+  .chev.flip {
+    transform: rotate(180deg);
+  }
+  .badge {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: var(--r-full);
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    line-height: 20px;
+    text-align: center;
+  }
+  .divider {
+    flex: none;
+    width: 1px;
+    height: 24px;
+    background: var(--md-outline-variant);
+  }
+  .tip {
+    position: absolute;
+    top: calc(100% + var(--s2));
+    left: var(--s5);
+    max-width: min(90vw, 44rem);
+    padding: var(--s2) var(--s4);
+    background: var(--md-inverse-surface);
+    color: var(--md-inverse-on-surface);
+    border-radius: var(--r-sm);
+    box-shadow: var(--elev-2);
+    font-size: var(--fs-sm);
+    pointer-events: none;
+  }
+  .sub {
+    display: block;
+    opacity: 0.85;
+    font-size: var(--fs-xs);
+  }
+  @media (max-width: 839px) {
+    .track {
+      padding: 0 var(--s4);
+    }
+  }
+}

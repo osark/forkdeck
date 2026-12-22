@@ -1,0 +1,6 @@
+{"seq":1,"action":"pick","at":"2026-03-03T10:00:00+02:00","author":"the user","decision":"D05","option":"B"}
+{"seq":2,"action":"pick","at":"2026-03-03T10:01:00+02:00","author":"the user","decision":"D01","option":"A"}
+{"seq":3,"action":"pick","at":"2026-03-03T10:02:00+02:00","author":"the user","decision":"D02","option":"A"}
+{"seq":4,"action":"pick","at":"2026-03-03T10:03:00+02:00","author":"the user","decision":"D03","option":"A"}
+{"seq":5,"action":"pick","at":"2026-03-03T10:04:00+02:00","author":"the user","decision":"D04","option":"B"}
+{"seq":6,"action":"pick","at":"2026-03-03T10:05:00+02:00","author":"the user","decision":"D06","option":"A"}

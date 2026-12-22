@@ -1,0 +1,17 @@
+{"method":"GET","path":"state"}
+{"path":"answers","body":{"decision":"D01","action":"pick","option":"A","note":"first pick"}}
+{"path":"answers","body":{"decision":"D02","action":"defer","owner":"Sam","blocks":"the release"}}
+{"path":"answers","body":{"decision":"D01","action":"undo"}}
+{"path":"answers","body":{"decision":"D01","action":"pick","option":"B"}}
+{"path":"answers","body":{"decision":"D01","action":"accept_implied"}}
+{"path":"answers","body":{"decision":"D02","action":"reject_implied"}}
+{"path":"answers","body":{"decision":"D02","action":"undo"}}
+{"path":"answers","body":{"decision":"D02","action":"pick","option":"A"}}
+{"path":"answers","body":{"decision":"D05","action":"pick","option":"B"}}
+{"path":"answers","body":{"decision":"D03","action":"pick","option":"A"}}
+{"path":"answers","body":{"decision":"D06","action":"pick","option":"C","note":"with | pipe\nand a second line"}}
+{"path":"answers","body":{"decision":"D01","action":"pick","option":"C"}}
+{"path":"answers","body":{"decision":"D05","action":"pick","option":"A"}}
+{"path":"answers","body":{"decision":"D05","action":"undo"}}
+{"path":"answers","body":{"decision":"D04","action":"defer","owner":"Sam"}}
+{"path":"close","body":{"next_step":"amender","rescan":false}}

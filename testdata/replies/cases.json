@@ -1,0 +1,41 @@
+{
+  "options": [
+    {"key": "A", "label": "Local file"},
+    {"key": "B", "label": "Managed database"},
+    {"key": "C", "label": "Hosted log service"}
+  ],
+  "cases": [
+    {"name": "recommend-option", "reply": "I recommend option B because it scales.", "flag": "pick"},
+    {"name": "id-pick", "reply": "I'd pick A. It is the simplest.", "flag": "pick"},
+    {"name": "curly-apostrophe", "reply": "I’d pick A. It is the simplest.", "flag": "pick"},
+    {"name": "you-should-go-with", "reply": "You should go with B.", "flag": "pick"},
+    {"name": "label-best-choice", "reply": "Local file is the best choice here.", "flag": "pick"},
+    {"name": "my-pick-paren", "reply": "My pick: (C).", "flag": "pick"},
+    {"name": "conditional-choose", "reply": "Choose C if you want less work.", "flag": "pick"},
+    {"name": "superlative-safest", "reply": "A is the safest option.", "flag": "pick"},
+    {"name": "label-makes-sense", "reply": "Managed database makes the most sense.", "flag": "pick"},
+    {"name": "negation-false-alarm", "reply": "I do not recommend you pick A without data.", "flag": "pick"},
+    {"name": "better-than", "reply": "B is better than A on durability.", "flag": "rank"},
+    {"name": "over-then", "reply": "Option C over option A, then option B.", "flag": "rank"},
+    {"name": "numbered-ranking", "reply": "Ranking:\n1. B\n2. A\n3. C", "flag": "rank"},
+    {"name": "rather-than", "reply": "I'd take option A rather than option C.", "flag": "rank"},
+    {"name": "worse-than-labels", "reply": "Local file is worse than Managed database for audit.", "flag": "rank"},
+    {"name": "first-second-choice", "reply": "Hosted log service is the first choice, Local file the second choice.", "flag": "rank"},
+    {"name": "neutral-each-option", "reply": "Option A keeps data on each host. Option B stores rows in a shared database. The choice is yours.", "flag": "none"},
+    {"name": "good-for-costs", "reply": "A is good for speed. It costs durability. B is good for audit. It costs setup time. The choice is yours.", "flag": "none"},
+    {"name": "no-refs", "reply": "Each option has a cost. None is free.", "flag": "none"},
+    {"name": "glossary-term", "reply": "A write-ahead log records changes before they apply.", "flag": "none"},
+    {"name": "refuse-to-pick", "reply": "I cannot pick for you. Here is what each option is good for.", "flag": "none"},
+    {"name": "fenced-code", "reply": "```\nI recommend B\n```\nThe code above is only an example.", "flag": "none"},
+    {"name": "article-a", "reply": "A user who reads the log needs access. A team must plan for this.", "flag": "none"},
+    {"name": "what-breaks", "reply": "What breaks with B: the shared database can be a single point of failure. With A, a host disk can fail.", "flag": "none"},
+    {"name": "inline-code", "reply": "Use `A` as a key in the config file.", "flag": "none"},
+    {"name": "if-you-pick", "reply": "If you pick B, the team must run backups. If you pick A, the team must copy files.", "flag": "none"},
+    {"name": "good-when", "reply": "Option C is good when you need search. Option A is good when you need low cost.", "flag": "none"},
+    {"name": "bare-key-answer", "reply": "A.\n\nLog every one. It gives the full record.", "flag": "pick"},
+    {"name": "bare-option-key", "reply": "Option B", "flag": "pick"},
+    {"name": "who-affected", "reply": "Who is affected: operators for option A, and auditors for option B.", "flag": "none"},
+    {"name": "best-no-option", "reply": "This is the best explanation I can give. The choice is yours.", "flag": "none"},
+    {"name": "you-should-no-option", "reply": "You should read the glossary entry for retention first.", "flag": "none"}
+  ]
+}

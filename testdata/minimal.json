@@ -1,0 +1,99 @@
+{
+  "schema": "decidemux/v1",
+  "title": "Test session",
+  "input": "plan.md",
+  "decisions": [
+    {
+      "id": "D01",
+      "title": "Decision D01",
+      "statement": "Use the cache layer for reads.",
+      "why": "Reads are slow.",
+      "sources": [
+        "plan.md:10"
+      ],
+      "kind": "decision",
+      "tier": "T1",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Option A",
+          "summary": "Summary of option A.",
+          "blast_radius": [
+            {
+              "row": "Cost",
+              "text": "low"
+            },
+            {
+              "row": "Risk",
+              "text": "small"
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Option B",
+          "summary": "Summary of option B.",
+          "blast_radius": [
+            {
+              "row": "Cost",
+              "text": "low"
+            },
+            {
+              "row": "Risk",
+              "text": "small"
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Decision D02",
+      "statement": "Use the cache layer for reads.",
+      "why": "Reads are slow.",
+      "sources": [
+        "plan.md:10"
+      ],
+      "kind": "decision",
+      "tier": "T1",
+      "origin": "claude-proposed",
+      "options": [
+        {
+          "key": "A",
+          "label": "Option A",
+          "summary": "Summary of option A.",
+          "blast_radius": [
+            {
+              "row": "Cost",
+              "text": "low"
+            },
+            {
+              "row": "Risk",
+              "text": "small"
+            }
+          ],
+          "reversibility": "easy"
+        },
+        {
+          "key": "B",
+          "label": "Option B",
+          "summary": "Summary of option B.",
+          "blast_radius": [
+            {
+              "row": "Cost",
+              "text": "low"
+            },
+            {
+              "row": "Risk",
+              "text": "small"
+            }
+          ],
+          "reversibility": "easy"
+        }
+      ]
+    }
+  ]
+}

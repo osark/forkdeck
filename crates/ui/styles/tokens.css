@@ -1,0 +1,183 @@
+/* Design tokens: Material Design 3, hand-built from one indigo seed (ui.md).
+   Colors live in --md-* variables. logic/contrast_test.rs reads this file. */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --md-primary: #4355b9;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #dee0ff;
+  --md-on-primary-container: #00105c;
+  --md-secondary: #5b5d72;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #e0e1f9;
+  --md-on-secondary-container: #181a2c;
+  --md-tertiary: #77536d;
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: #ffd7f0;
+  --md-on-tertiary-container: #2d1228;
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #410002;
+  --md-success: #1b6b34;
+  --md-success-container: #b8f2c4;
+  --md-on-success-container: #00210b;
+  --md-warning: #7a4e00;
+  --md-warning-container: #ffddb0;
+  --md-on-warning-container: #281800;
+  --md-surface: #fbf8fd;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f5f2fa;
+  --md-surface-container: #efedf4;
+  --md-surface-container-high: #e9e7ef;
+  --md-surface-container-highest: #e4e1e9;
+  --md-on-surface: #1b1b1f;
+  --md-on-surface-variant: #46464f;
+  --md-outline: #767680;
+  --md-outline-variant: #c7c5d0;
+  --md-inverse-surface: #303034;
+  --md-inverse-on-surface: #f3f0f4;
+  --md-inverse-primary: #bac3ff;
+  --md-scrim: #000000;
+  --shadow-a: rgb(0 0 0 / 0.2);
+  --shadow-b: rgb(0 0 0 / 0.12);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --md-primary: #bac3ff;
+  --md-on-primary: #00177a;
+  --md-primary-container: #2a3ca0;
+  --md-on-primary-container: #dee0ff;
+  --md-secondary: #c3c5dd;
+  --md-on-secondary: #2c2f42;
+  --md-secondary-container: #424659;
+  --md-on-secondary-container: #e0e1f9;
+  --md-tertiary: #e6bad7;
+  --md-on-tertiary: #44263d;
+  --md-tertiary-container: #5d3c54;
+  --md-on-tertiary-container: #ffd7f0;
+  --md-error: #ffb4ab;
+  --md-on-error: #690005;
+  --md-error-container: #93000a;
+  --md-on-error-container: #ffdad6;
+  --md-success: #7bd88f;
+  --md-success-container: #0f5226;
+  --md-on-success-container: #b8f2c4;
+  --md-warning: #f2b84b;
+  --md-warning-container: #5c3d00;
+  --md-on-warning-container: #ffddb0;
+  --md-surface: #121316;
+  --md-surface-container-lowest: #0d0e11;
+  --md-surface-container-low: #1b1b1f;
+  --md-surface-container: #1f1f23;
+  --md-surface-container-high: #2a2a2d;
+  --md-surface-container-highest: #353438;
+  --md-on-surface: #e4e1e6;
+  --md-on-surface-variant: #c7c5d0;
+  --md-outline: #918f9a;
+  --md-outline-variant: #46464f;
+  --md-inverse-surface: #e4e1e6;
+  --md-inverse-on-surface: #303034;
+  --md-inverse-primary: #4355b9;
+  --md-scrim: #000000;
+  --shadow-a: rgb(0 0 0 / 0.5);
+  --shadow-b: rgb(0 0 0 / 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --md-primary: #bac3ff;
+    --md-on-primary: #00177a;
+    --md-primary-container: #2a3ca0;
+    --md-on-primary-container: #dee0ff;
+    --md-secondary: #c3c5dd;
+    --md-on-secondary: #2c2f42;
+    --md-secondary-container: #424659;
+    --md-on-secondary-container: #e0e1f9;
+    --md-tertiary: #e6bad7;
+    --md-on-tertiary: #44263d;
+    --md-tertiary-container: #5d3c54;
+    --md-on-tertiary-container: #ffd7f0;
+    --md-error: #ffb4ab;
+    --md-on-error: #690005;
+    --md-error-container: #93000a;
+    --md-on-error-container: #ffdad6;
+    --md-success: #7bd88f;
+    --md-success-container: #0f5226;
+    --md-on-success-container: #b8f2c4;
+    --md-warning: #f2b84b;
+    --md-warning-container: #5c3d00;
+    --md-on-warning-container: #ffddb0;
+    --md-surface: #121316;
+    --md-surface-container-lowest: #0d0e11;
+    --md-surface-container-low: #1b1b1f;
+    --md-surface-container: #1f1f23;
+    --md-surface-container-high: #2a2a2d;
+    --md-surface-container-highest: #353438;
+    --md-on-surface: #e4e1e6;
+    --md-on-surface-variant: #c7c5d0;
+    --md-outline: #918f9a;
+    --md-outline-variant: #46464f;
+    --md-inverse-surface: #e4e1e6;
+    --md-inverse-on-surface: #303034;
+    --md-inverse-primary: #4355b9;
+    --md-scrim: #000000;
+    --shadow-a: rgb(0 0 0 / 0.5);
+    --shadow-b: rgb(0 0 0 / 0.4);
+  }
+}
+
+:root {
+  /* Fonts: system stack, Roboto first. No font file. */
+  --font: Roboto, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+
+  /* Type scale (size / line height / weight). Body is 16 px at 1.5. */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+  --lh: 1.5;
+  --measure: 70ch;
+
+  /* Spacing: 8 px grid. --s1 is the 4 px half step. */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+
+  /* Shape scale: 4, 8, 12, 16, 28 px, and full. */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 28px;
+  --r-full: 999px;
+
+  /* Elevation 0 to 3. A tonal surface sets the fill. The shadow adds depth. */
+  --elev-0: none;
+  --elev-1: 0 1px 2px var(--shadow-a), 0 1px 3px 1px var(--shadow-b);
+  --elev-2: 0 1px 2px var(--shadow-a), 0 2px 6px 2px var(--shadow-b);
+  --elev-3: 0 1px 3px var(--shadow-a), 0 4px 8px 3px var(--shadow-b);
+
+  /* State layers (ui.md). */
+  --state-hover: 0.08;
+  --state-focus: 0.1;
+  --state-press: 0.12;
+
+  /* Motion. */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-short: 200ms;
+  --dur-long: 300ms;
+  --pulse: 300ms;
+
+  --appbar-h: 64px;
+  --rail-h: 64px;
+}

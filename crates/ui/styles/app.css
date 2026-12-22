@@ -1,0 +1,221 @@
+/* Base styles. Tokens are in styles/tokens.css. The old names below keep the older components working. */
+
+:root {
+  --bg: var(--md-surface);
+  --surface: var(--md-surface-container-low);
+  --surface-2: var(--md-surface-container-high);
+  --border: var(--md-outline);
+  --text: var(--md-on-surface);
+  --muted: var(--md-on-surface-variant);
+  --accent: var(--md-primary);
+  --on-accent: var(--md-on-primary);
+  --ok: var(--md-success);
+  --warn: var(--md-warning);
+  --danger: var(--md-error);
+  --focus: var(--md-primary);
+  --radius: var(--r-md);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  font-size: 16px;
+}
+body {
+  margin: 0;
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  line-height: var(--lh);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 0 0 var(--s3);
+  font-weight: 500;
+}
+h1 {
+  font-size: var(--fs-xl);
+}
+h2 {
+  font-size: var(--fs-lg);
+}
+p {
+  margin: 0 0 var(--s3);
+  max-width: var(--measure);
+}
+code,
+kbd {
+  font-family: var(--mono);
+  font-size: 0.875em;
+}
+
+/* Key cap. */
+kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  text-align: center;
+  border: 1px solid var(--md-outline-variant);
+  border-bottom-width: 2px;
+  border-radius: var(--r-xs);
+  padding: 0 0.4em;
+  line-height: 1.4;
+  background: var(--md-surface-container-lowest);
+  color: var(--md-on-surface-variant);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Buttons: outlined by default, filled with .primary. A state layer sits on top (hover 8, focus 10, press 12). */
+button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 40px;
+  padding: 0 var(--s5);
+  background: transparent;
+  color: var(--md-primary);
+  border: 1px solid var(--md-outline);
+  border-radius: var(--r-full);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: box-shadow var(--dur-short) var(--ease);
+}
+button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-short) var(--ease);
+}
+button:hover:not(:disabled)::after {
+  opacity: var(--state-hover);
+}
+button:focus-visible:not(:disabled)::after {
+  opacity: var(--state-focus);
+}
+button:active:not(:disabled)::after {
+  opacity: var(--state-press);
+}
+button.primary {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  border-color: transparent;
+}
+button.primary:hover:not(:disabled) {
+  box-shadow: var(--elev-1);
+}
+button:disabled {
+  color: color-mix(in srgb, var(--md-on-surface) 38%, transparent);
+  border-color: color-mix(in srgb, var(--md-on-surface) 12%, transparent);
+  cursor: not-allowed;
+}
+button.primary:disabled {
+  background: color-mix(in srgb, var(--md-on-surface) 12%, transparent);
+  border-color: transparent;
+}
+button kbd {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+  opacity: 0.8;
+}
+
+/* Icon button: 48 px target, 24 px icon. */
+.icon-btn {
+  width: 48px;
+  min-height: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  color: var(--md-on-surface-variant);
+}
+
+input[type='text'] {
+  background: var(--md-surface-container-lowest);
+  border: 1px solid var(--md-outline);
+  border-radius: var(--r-xs);
+  padding: var(--s2) var(--s4);
+  min-height: 48px;
+  width: 100%;
+}
+input[type='text']:focus {
+  outline: none;
+  border-color: var(--md-primary);
+  box-shadow: inset 0 0 0 1px var(--md-primary);
+}
+
+/* Visible focus ring on every control. */
+:focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--md-on-surface-variant);
+}
+
+dialog {
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface);
+  border: none;
+  border-radius: var(--r-xl);
+  box-shadow: var(--elev-3);
+  padding: var(--s6);
+  max-width: min(34rem, 92vw);
+}
+dialog::backdrop {
+  background: color-mix(in srgb, var(--md-scrim) 32%, transparent);
+}
+
+/* Motion: one pulse after a pick (ui.md). None with reduced motion. */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.pulse {
+  animation: pulse var(--pulse) var(--ease) 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

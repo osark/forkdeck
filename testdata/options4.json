@@ -1,0 +1,206 @@
+{
+  "schema": "decidemux/v1",
+  "title": "Audit log decisions",
+  "input": "plan.md",
+  "decisions": [
+    {
+      "id": "D01",
+      "title": "Choose where the audit log lives",
+      "statement": "The service needs one place to keep the audit log for each request.",
+      "why": "The log must outlive a restart. Three teams read it, and each team has a different need.",
+      "sources": [
+        "plan.md:42",
+        "spec.md:118"
+      ],
+      "kind": "decision",
+      "tier": "T3",
+      "origin": "claude-proposed",
+      "evidence": "Load was measured on 3 runs. The disk cost is estimated.",
+      "options": [
+        {
+          "key": "A",
+          "label": "Local file",
+          "summary": "Write one file on each host.",
+          "reversibility": "easy",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small. One day."
+            },
+            {
+              "row": "Risk",
+              "text": "Low. Hosts can lose the disk.",
+              "tag": "estimated"
+            },
+            {
+              "row": "Undo",
+              "text": "Easy. Move the file."
+            },
+            {
+              "row": "Who is affected",
+              "text": "Operators only."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "label": "Managed database",
+          "summary": "Write rows to the shared database.",
+          "reversibility": "costly",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Medium. Three days."
+            },
+            {
+              "row": "Risk",
+              "text": "Medium. Adds load to the database.",
+              "tag": "estimated"
+            },
+            {
+              "row": "Undo",
+              "text": "Costly. Needs a data move."
+            },
+            {
+              "row": "Who is affected",
+              "text": "Operators and analysts."
+            }
+          ],
+          "recommended": true,
+          "against": "It needs one extra review step."
+        },
+        {
+          "key": "C",
+          "label": "Event stream",
+          "summary": "Publish each entry to the stream.",
+          "reversibility": "costly",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Large. Two weeks."
+            },
+            {
+              "row": "Risk",
+              "text": "Medium. A new system to run.",
+              "tag": "estimated"
+            },
+            {
+              "row": "Undo",
+              "text": "Costly. Consumers depend on it."
+            },
+            {
+              "row": "Who is affected",
+              "text": "All three teams."
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "label": "Drop the log",
+          "summary": "Keep no audit log at all.",
+          "reversibility": "one-way",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small. One hour."
+            },
+            {
+              "row": "Risk",
+              "text": "High. No record of past requests.",
+              "tag": "estimated"
+            },
+            {
+              "row": "Undo",
+              "text": "Not possible. Old entries are gone."
+            },
+            {
+              "row": "Who is affected",
+              "text": "Compliance team."
+            }
+          ],
+          "irreversible": [
+            "Past entries are deleted.",
+            "The audit trail ends on this date."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Choose how long to keep it",
+      "statement": "The service needs one place to keep the audit log for each request.",
+      "why": "The log must outlive a restart. Three teams read it, and each team has a different need.",
+      "sources": [
+        "plan.md:42",
+        "spec.md:118"
+      ],
+      "kind": "decision",
+      "tier": "T3",
+      "origin": "claude-proposed",
+      "evidence": "Load was measured on 3 runs. The disk cost is estimated.",
+      "options": [
+        {
+          "key": "A",
+          "label": "Local file",
+          "summary": "Write one file on each host.",
+          "reversibility": "easy",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Small. One day."
+            },
+            {
+              "row": "Risk",
+              "text": "Low. Hosts can lose the disk.",
+              "tag": "estimated"
+            },
+            {
+              "row": "Undo",
+              "text": "Easy. Move the file."
+            },
+            {
+              "row": "Who is affected",
+              "text": "Operators only."
+            },
+            {
+              "row": "Cost",
+              "text": "A small monthly bill."
+            }
+          ],
+          "recommended": true,
+          "against": "It may break a rule."
+        },
+        {
+          "key": "B",
+          "label": "Managed database",
+          "summary": "Write rows to the shared database.",
+          "reversibility": "costly",
+          "blast_radius": [
+            {
+              "row": "Effort",
+              "text": "Medium. Three days."
+            },
+            {
+              "row": "Risk",
+              "text": "Medium. Adds load to the database.",
+              "tag": "estimated"
+            },
+            {
+              "row": "Undo",
+              "text": "Costly. Needs a data move."
+            },
+            {
+              "row": "Who is affected",
+              "text": "Operators and analysts."
+            },
+            {
+              "row": "Cost",
+              "text": "A larger monthly bill."
+            }
+          ],
+          "recommended": false
+        }
+      ]
+    }
+  ]
+}

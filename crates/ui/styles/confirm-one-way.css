@@ -1,0 +1,58 @@
+/* The styles of web/src/components/ConfirmOneWay.svelte. */
+.fd-confirm-one-way {
+  form {
+    display: grid;
+    gap: var(--s3);
+  }
+  p {
+    margin: 0;
+  }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    font-size: var(--fs-base);
+    font-weight: 500;
+    color: var(--md-on-surface);
+  }
+  .letter {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--r-full);
+    background: var(--md-error-container);
+    color: var(--md-on-error-container);
+    font-weight: 700;
+  }
+  .warn {
+    font-weight: 600;
+    color: var(--md-error);
+  }
+  ul {
+    margin: 0;
+    padding: var(--s3) var(--s4) var(--s3) var(--s6);
+    border-radius: var(--r-md);
+    background: var(--md-error-container);
+    color: var(--md-on-error-container);
+  }
+  label {
+    display: grid;
+    gap: var(--s2);
+    font-weight: 500;
+    color: var(--md-on-surface);
+  }
+  input.bad {
+    border-color: var(--md-error);
+  }
+  .err {
+    display: flex;
+    align-items: center;
+    gap: var(--s1);
+    color: var(--md-error);
+  }
+  button.primary.danger {
+    background: var(--md-error);
+    color: var(--md-on-error);
+  }
+}

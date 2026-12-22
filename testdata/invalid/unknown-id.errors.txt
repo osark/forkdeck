@@ -1,0 +1,2 @@
+D01.depends_on[0].id: unknown decision D99
+D02.options[0].implies[0].id: unknown decision D77

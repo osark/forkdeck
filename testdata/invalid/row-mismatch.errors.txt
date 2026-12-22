@@ -1,0 +1,1 @@
+D01.options[1].blast_radius: rows differ from option A (want Cost, Risk; got Cost)

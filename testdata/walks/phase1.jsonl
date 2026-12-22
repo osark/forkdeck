@@ -1,0 +1,22 @@
+{"method":"GET","path":"state"}
+{"path":"answers","body":{"decision":"D01","action":"pick","option":"A","note":"first pick"}}
+{"path":"answers","body":{"decision":"D02","action":"defer","owner":"Sam","blocks":"the release"}}
+{"path":"answers","body":{"decision":"D01","action":"undo"}}
+{"path":"answers","body":{"decision":"D01","action":"pick","option":"B"}}
+{"path":"answers","body":{"decision":"D01","action":"accept_implied"}}
+{"path":"answers","body":{"decision":"D02","action":"reject_implied"}}
+{"path":"answers","body":{"decision":"D02","action":"undo"}}
+{"path":"answers","body":{"decision":"D02","action":"pick","option":"A"}}
+{"path":"answers","body":{"decision":"D03","action":"pick","option":"A"}}
+{"path":"answers","body":{"decision":"D06","action":"pick","option":"B"}}
+{"path":"answers","body":{"decision":"D08","action":"pick","option":"A","note":"see the log"}}
+{"path":"answers","body":{"decision":"D07","action":"pick","option":"A"}}
+{"path":"answers","body":{"decision":"D09","action":"defer","owner":"Lee"}}
+{"path":"answers","body":{"decision":"D03","action":"undo"}}
+{"path":"answers","body":{"decision":"D01","action":"undo"}}
+{"path":"answers","body":{"decision":"D01","action":"pick","option":"D"}}
+{"path":"answers","body":{"decision":"D04","action":"pick","option":"B"}}
+{"path":"answers","body":{"decision":"D05","action":"defer","owner":"Sam","blocks":"D10"}}
+{"path":"answers","body":{"decision":"D07","action":"undo"}}
+{"path":"implied/accept-all","body":{}}
+{"path":"close","body":{"next_step":"apply","rescan":false}}
