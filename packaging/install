@@ -111,6 +111,9 @@ done <"$bundle/$desktop_file" >"$stage/desktop"
 chmod 644 "$stage/desktop"
 mv -f -- "$stage/desktop" "$desktop"
 install -m 644 -- "$bundle/$icon_file" "$icon"
+# GTK ignores an icon cache that is older than its theme directory. Without this,
+# an old cache hides the new icon.
+touch -c -- "$share/icons/hicolor"
 install -m 644 -- "$bundle/$skill_file" "$skill"
 
 # Step 7: the old sessions. This part never writes to the old directory.
