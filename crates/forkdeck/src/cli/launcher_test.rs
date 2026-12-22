@@ -1,4 +1,4 @@
-//! The tab cases of the Go `browser` tests.
+//! The browser tab cases.
 
 use std::fs;
 use std::io::ErrorKind;

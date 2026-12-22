@@ -15,7 +15,7 @@ pub fn get(name: &str) -> Option<&'static [u8]> {
         .map(|(_, data)| *data)
 }
 
-/// The types of Go `mime.TypeByExtension` for the files of the UI.
+/// The content types for the files of the UI.
 fn content_type(name: &str) -> &'static str {
     match name.rsplit_once('.').map(|(_, ext)| ext) {
         Some("html") => "text/html; charset=utf-8",

@@ -22,7 +22,7 @@ pub async fn listen_loopback() -> std::io::Result<TcpListener> {
     TcpListener::bind("127.0.0.1:0").await
 }
 
-/// The reply of Go `http.Error`.
+/// A plain text error reply.
 fn refuse(code: StatusCode, message: &str) -> Response {
     (
         code,

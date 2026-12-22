@@ -1,5 +1,5 @@
 //! An `Env` with a temporary data directory, a fake launcher, and a server in this
-//! process. The rig of the Go CLI tests.
+//! process. The rig of the CLI tests.
 
 use std::cell::{Cell, RefCell};
 use std::io::{self, Write};

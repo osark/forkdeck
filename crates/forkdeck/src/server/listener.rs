@@ -1,4 +1,4 @@
-//! The header read timeout of the Go server. A request head must arrive in time. The time
+//! The header read timeout of the server. A request head must arrive in time. The time
 //! starts at the connect, or at the first byte of a later request. An idle connection stays.
 
 use std::io;

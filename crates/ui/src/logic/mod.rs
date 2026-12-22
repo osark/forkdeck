@@ -1,4 +1,4 @@
-//! UI logic with no DOM (research.md R8). `cargo test` runs it on the host.
+//! UI logic with no DOM. `cargo test` runs it on the host.
 
 pub mod cascade_view;
 pub mod chat;

@@ -66,7 +66,7 @@ fn bad_json() {
 
 #[test]
 fn unknown_field_and_extra_data() {
-    let input = br#"{"schema":"decidemux/v1","title":"t","input":"i","decisions":[{"extra":1}]}"#;
+    let input = br#"{"schema":"forkdeck/v1","title":"t","input":"i","decisions":[{"extra":1}]}"#;
     assert_eq!(
         parse(input).unwrap_err(),
         [r#"input: json: unknown field "extra""#]
@@ -109,7 +109,7 @@ fn omitted_blast_radius_is_null() {
 fn null_gives_the_default() {
     let input = br#"{"schema":null,"title":null,"source":null,"decisions":[null]}"#;
     let errs = parse(input).unwrap_err();
-    assert!(errs.contains(&"session.schema: must be decidemux/v1".to_string()));
+    assert!(errs.contains(&"session.schema: must be forkdeck/v1".to_string()));
     assert!(errs.contains(&"decisions[0].statement: required".to_string()));
     assert!(parse(b"null").unwrap_err().len() > 1);
 }

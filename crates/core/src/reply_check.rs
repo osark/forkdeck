@@ -12,7 +12,7 @@ macro_rules! re {
     };
 }
 
-// `\s`, `\d`, `\w`, and `\b` match ASCII only in Go.
+// `\s`, `\d`, `\w`, and `\b` must match ASCII only.
 re!(FENCE_RE, r"(?s)```.*?(```|$)");
 re!(INLINE_RE, "`[^`\n]*`");
 re!(
@@ -139,7 +139,7 @@ pub fn check(reply: &str, opts: &[Choice]) -> Option<ChatFlag> {
     })
 }
 
-/// The first 200 bytes. Go can cut in a character, and its JSON has U+FFFD for each bad byte.
+/// The first 200 bytes. The cut can split a character. Each bad byte becomes U+FFFD.
 fn clip(s: &str) -> String {
     if s.len() <= 200 {
         return s.into();

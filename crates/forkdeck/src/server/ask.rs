@@ -9,7 +9,7 @@ use axum::http::StatusCode;
 use chrono::Utc;
 use forkdeck_core::api::{AiDelta, AiDone, AiError, AiStart, AskReq, AskResp};
 use forkdeck_core::model::{ChatEntry, Decision};
-use forkdeck_core::{gotime, reply_check};
+use forkdeck_core::{reply_check, timefmt};
 use tokio::sync::mpsc;
 use tokio::time::{Instant, timeout_at};
 
@@ -25,7 +25,7 @@ fn unavailable(reason: &str) -> ApiError {
 }
 
 fn now(server: &Server) -> String {
-    gotime::rfc3339_utc((server.now)().with_timezone(&Utc))
+    timefmt::rfc3339_utc((server.now)().with_timezone(&Utc))
 }
 
 /// A line that the store refuses does not go to memory.
@@ -124,7 +124,7 @@ async fn consume(
     };
     let append = |e| append_chat(&server, &id, &sess, &d.id, e);
     let finish = || lock(&sess).asking = false;
-    let timeout = || format!("timeout after {}", gotime::duration(server.ask_timeout));
+    let timeout = || format!("timeout after {}", timefmt::duration(server.ask_timeout));
     let mut reply = String::new();
     let error = loop {
         match timeout_at(deadline, events.recv()).await {

@@ -8,8 +8,8 @@ use regex::Regex;
 use serde::Deserialize;
 
 use crate::fold::{Node, SESSION, canonical};
-use crate::goquote::quote;
 use crate::model::{Choice, Decision, SCHEMA_VERSION, Session};
+use crate::quoted::quote;
 
 static ID_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[A-Z]{1,3}[0-9]{2,3}$").unwrap());
 
@@ -29,7 +29,7 @@ const TAGS: &[&str] = &["estimated", "verified", "unknown"];
 /// Decodes the input, applies defaults, and checks it. Returns all errors.
 pub fn parse(data: &[u8]) -> Result<Session, Vec<String>> {
     let fail = |e: String| vec![format!("input: {e}")];
-    // Go replaces bad UTF-8 and does not refuse it.
+    // Replace bad UTF-8. Do not refuse it.
     let text = String::from_utf8_lossy(data);
     let mut de = serde_json::Deserializer::from_str(&text);
     let node = Node::deserialize(&mut de).map_err(|e| fail(e.to_string()))?;
@@ -213,7 +213,7 @@ fn check_decision(
     let mut recommended = 0;
     for (j, o) in d.options.iter().enumerate() {
         let path = format!("options[{j}]");
-        // Past "Z", Go goes on with the next code points.
+        // Past "Z", the keys go on with the next code points.
         let want = u32::try_from(j)
             .ok()
             .and_then(|j| char::from_u32(u32::from('A') + j))

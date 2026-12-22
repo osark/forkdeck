@@ -8,7 +8,7 @@ Use it when you hold more than three open decisions for the user. For one or two
 
 Write one JSON file from your decision list. Run `forkdeck skill --schema` to print the schema.
 
-- Set `"schema": "decidemux/v1"`, a `title`, and an `input` text for the ledger.
+- Set `"schema": "forkdeck/v1"`, a `title`, and an `input` text for the ledger.
 - Give each decision an `id` (`D01`, `D02`), `title`, `statement`, `sources`, `kind` (`decision` or `assumption`), `tier` (`T1` to `T3`), `origin` (`user-decided`, `claude-proposed`, `document-stated`, or `unknown`), and `options`.
 - Give each option a `key`, `label`, `summary`, `blast_radius`, and `reversibility`. Every option of one decision uses the same `blast_radius` rows.
 - Mark at most one option `recommended`. Set `reversibility` to `easy`, `costly`, or `one-way`.
@@ -19,7 +19,7 @@ Example:
 
 ```json
 {
-  "schema": "decidemux/v1",
+  "schema": "forkdeck/v1",
   "title": "Cache plan",
   "input": "Decisions from the cache plan",
   "decisions": [

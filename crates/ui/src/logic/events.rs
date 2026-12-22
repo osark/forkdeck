@@ -1,5 +1,4 @@
-//! The event stream, the token in the URL, and the error body of the API
-//! (contracts/http-api.md).
+//! The event stream, the token in the URL, and the error body of the API.
 
 use forkdeck_core::api::ErrorBody;
 

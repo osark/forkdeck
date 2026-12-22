@@ -1,4 +1,4 @@
-//! Replays the walks against the expected ledgers. The Go app first recorded their layout.
+//! Replays the walks against the expected ledgers. The files fix the layout.
 
 mod support;
 

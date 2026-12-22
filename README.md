@@ -1,7 +1,68 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="packaging/brand/logo-dark.svg">
+    <img alt="Forkdeck" src="packaging/brand/logo-light.svg" width="420">
+  </picture>
+</p>
+
 # Forkdeck
 
 Forkdeck opens a long list of decisions in a local window. You answer them one at a time.
-It replaces an earlier Go app, `decidemux`. The specification is in `specs/002-rust-rebuild/`.
+
+![The Forkdeck window with 10 decisions. Three have an answer. The open item shows three options and what each one changes.](docs/screenshot.png)
+
+## Install
+
+Forkdeck is one AppImage file for x86-64 Linux. It holds the libraries that Forkdeck uses, so you install no other package.
+It needs glibc 2.35 or later (for example, Ubuntu 22.04) and FUSE (`fusermount`). Desktop systems usually have FUSE.
+
+1. Download [Forkdeck-x86_64.AppImage](https://github.com/osark/forkdeck/releases/latest/download/Forkdeck-x86_64.AppImage)
+   and [Forkdeck-x86_64.AppImage.sha256](https://github.com/osark/forkdeck/releases/latest/download/Forkdeck-x86_64.AppImage.sha256)
+   into the same directory. All versions are on the [releases page](https://github.com/osark/forkdeck/releases).
+2. In that directory, check the file. The result must be `OK`.
+
+   ```sh
+   sha256sum -c Forkdeck-x86_64.AppImage.sha256
+   ```
+
+3. Install Forkdeck for your user:
+
+   ```sh
+   chmod +x Forkdeck-x86_64.AppImage
+   ./Forkdeck-x86_64.AppImage install
+   ```
+
+4. Make sure that `~/.local/bin` is on your `PATH`.
+
+The install needs no administrator rights. It writes these items:
+
+- The app `~/.local/lib/forkdeck/`
+- The command `~/.local/bin/forkdeck`
+- The desktop entry `~/.local/share/applications/net.arkdev.Forkdeck.desktop`
+- The icon `~/.local/share/icons/hicolor/scalable/apps/net.arkdev.Forkdeck.svg`
+- The skill file `~/.claude/skills/forkdeck/SKILL.md`
+
+To install in a different place, set `FORKDECK_INSTALL_PREFIX`.
+The "Ask AI" panel is optional. It needs the `claude` command of Claude Code.
+
+### Update
+
+1. Download the new AppImage.
+2. Run steps 2 and 3 again.
+
+If Forkdeck then reports another server version, run `pkill -f "forkdeck serve"`.
+
+### Uninstall
+
+```sh
+pkill -f "forkdeck serve"
+rm -rf ~/.local/lib/forkdeck ~/.claude/skills/forkdeck
+rm -f ~/.local/bin/forkdeck \
+  ~/.local/share/applications/net.arkdev.Forkdeck.desktop \
+  ~/.local/share/icons/hicolor/scalable/apps/net.arkdev.Forkdeck.svg
+```
+
+These commands keep your sessions. To delete them also, delete `~/.local/share/forkdeck`.
 
 ## Build prerequisites
 
@@ -21,33 +82,29 @@ It replaces an earlier Go app, `decidemux`. The specification is in `specs/002-r
 The first build downloads the crates and one `wasm-bindgen` tool.
 After that, `make build OFFLINE=1` works with no network.
 
+To build the AppImage, install the Tauri CLI:
+
+```sh
+cargo install tauri-cli --version 2.13.1 --locked
+```
+
 ## Make targets
 
 | Target | Result |
 |---|---|
 | `make build` | Builds the UI and `target/release/forkdeck`. |
 | `make test` | Checks the format, runs Clippy with no warnings allowed, and runs the tests. |
-| `make package` | Writes the bundle to `dist/forkdeck/`. |
-| `make install` | Builds the bundle and installs it for your user. |
+| `make appimage` | Writes `dist/Forkdeck-x86_64.AppImage`. |
+| `make install` | Builds the AppImage and installs it for your user. |
 | `make lines` | Counts the production lines. |
 | `make clean` | Deletes `target/`, `crates/ui/dist/`, and `dist/`. |
 
-## Install
+## Release
 
-Run `make install`. It needs no administrator rights.
+1. Set the version in `Cargo.toml`. Then commit the change.
+2. Push a tag with the same version, for example `v0.1.0`.
 
-The install writes these items:
-
-- The app in `~/.local/lib/forkdeck/`
-- The command `~/.local/bin/forkdeck`
-- A desktop entry and an icon in `~/.local/share/`
-- The skill file `~/.claude/skills/forkdeck/SKILL.md`
-
-The install also copies the old sessions from `~/.local/share/decidemux` to `~/.local/share/forkdeck`.
-It does not change the old directory.
-To install in a different place, set `FORKDECK_INSTALL_PREFIX`.
-
-Make sure that `~/.local/bin` is on your `PATH`.
+GitHub Actions then tests the code, builds the AppImage, and publishes the release.
 
 ## How to use
 
@@ -73,38 +130,6 @@ cp -r skills/decision-walkthrough skills/interview-me ~/.claude/skills/
 ```
 
 CAUTION: If a skill with the same name exists, this command overwrites its files. Keep a copy of your changes first.
-
-## Remove the old decidemux install
-
-Do these steps only after you complete a session in Forkdeck and accept the result.
-
-1. Make sure that no other skill calls `decidemux`:
-
-   ```sh
-   grep -rl decidemux ~/.claude/skills
-   ```
-
-2. If another skill calls `decidemux`, change it to call `forkdeck`.
-3. Stop the old server:
-
-   ```sh
-   pkill -f "decidemux serve"
-   ```
-
-4. Delete the old command and the old skill:
-
-   ```sh
-   rm ~/.local/bin/decidemux
-   rm -r ~/.claude/skills/decidemux
-   ```
-
-CAUTION: Delete the old sessions only if `forkdeck list` shows each of them. You cannot get them back.
-
-5. Optional: delete the old sessions.
-
-   ```sh
-   rm -r ~/.local/share/decidemux
-   ```
 
 ## Data
 

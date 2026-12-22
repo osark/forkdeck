@@ -4,12 +4,12 @@ use std::time::Duration;
 use chrono::{TimeZone, Utc};
 use regex::Regex;
 
-use crate::goquote::quote;
-use crate::gotime;
 use crate::ledger::{Chats, render};
 use crate::model::{Answer, ChatEntry, ChatFlag, Choice, Session};
+use crate::quoted::quote;
 use crate::reply_check::check;
 use crate::test_support::{load_answers, load_fixture, read};
+use crate::timefmt;
 use crate::validate::parse;
 
 const USER: &str = "the user";
@@ -392,7 +392,7 @@ fn chat_evidence_bare_question_and_zone() {
     );
 }
 
-// The eight places of research.md R9 where Rust and Go differ.
+// Eight places where the Rust standard behavior differs from the ledger format.
 
 #[test]
 fn r9_1_clip_cuts_at_200_bytes() {
@@ -409,7 +409,7 @@ fn r9_1_clip_cuts_at_200_bytes() {
 
 #[test]
 fn r9_2_classes_are_ascii() {
-    // In Go, `é` is not a word character, so `\bbest\b` matches.
+    // For the ledger, `é` is not a word character, so `\bbest\b` matches.
     let opts = [Choice {
         key: "B".into(),
         ..Choice::default()
@@ -442,10 +442,10 @@ fn r9_5_quote_is_go_quote() {
 #[test]
 fn r9_6_times() {
     let t = Utc.with_ymd_and_hms(2026, 12, 21, 8, 0, 30).unwrap();
-    assert_eq!(gotime::rfc3339_utc(t), "2026-12-21T08:00:30Z");
-    assert!(gotime::parse("2026-12-21 08:00:30Z").is_none());
-    assert!(gotime::parse("2026-12-21T08:00:30z").is_none());
-    assert!(gotime::parse("2026-12-21T08:00:30.5+02:00").is_some());
+    assert_eq!(timefmt::rfc3339_utc(t), "2026-12-21T08:00:30Z");
+    assert!(timefmt::parse("2026-12-21 08:00:30Z").is_none());
+    assert!(timefmt::parse("2026-12-21T08:00:30z").is_none());
+    assert!(timefmt::parse("2026-12-21T08:00:30.5+02:00").is_some());
 }
 
 #[test]
@@ -466,6 +466,6 @@ fn r9_8_durations() {
         (Duration::from_millis(50), "50ms"),
         (Duration::ZERO, "0s"),
     ] {
-        assert_eq!(gotime::duration(d), want);
+        assert_eq!(timefmt::duration(d), want);
     }
 }

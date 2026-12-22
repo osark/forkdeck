@@ -11,4 +11,4 @@ Run this command and follow its output:
 
 !`forkdeck skill`
 
-If the command is not found, tell the user to run `make install` in the Forkdeck repo and to put `~/.local/bin` on the PATH.
+If the command is not found, tell the user to download the Forkdeck AppImage from the GitHub releases, to run it with `install`, and to put `~/.local/bin` on the PATH.

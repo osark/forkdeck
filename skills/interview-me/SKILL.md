@@ -40,7 +40,7 @@ Input example, with one decision:
 
 ```json
 {
-  "schema": "decidemux/v1",
+  "schema": "forkdeck/v1",
   "title": "Prompt interview",
   "input": "Choices for the enhanced prompt",
   "decisions": [
@@ -59,7 +59,7 @@ Input example, with one decision:
 }
 ```
 
-The value of `schema` is `decidemux/v1`. Do not change it.
+The value of `schema` is `forkdeck/v1`. Do not change it.
 
 If `forkdeck` does not exist, ask in chat. Show a numbered list of the decisions with lettered options. Accept answers such as `1A 2C`. An unanswered item gets the recommended option.
 

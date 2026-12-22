@@ -1,4 +1,4 @@
-//! Key map (contracts/ui.md). One key, one action.
+//! Key map. One key, one action.
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Quick {

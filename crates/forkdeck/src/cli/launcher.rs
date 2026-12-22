@@ -5,8 +5,9 @@ use std::os::unix::fs::PermissionsExt;
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
 
-use forkdeck_core::goquote::quote;
+use forkdeck_core::quoted::quote;
 
+use crate::appimage;
 use crate::window::launch;
 
 /// The window modes.
@@ -61,12 +62,13 @@ impl System {
         };
         let program = match &self.program {
             Some(program) => program.clone(),
-            None => std::env::current_exe().map_err(|e| e.to_string())?,
+            None => appimage::program().map_err(|e| e.to_string())?,
         };
         let mut command = Command::new(program);
         command
             .args(["window", id])
             .env("FORKDECK_DATA_DIR", &self.data_dir);
+        appimage::clean(&mut command);
         launch::start(command, launch::LIMIT)
     }
 }
@@ -87,7 +89,9 @@ impl Launcher for System {
         let path = self.path.clone().or_else(|| std::env::var_os("PATH"));
         let (opened, program) = plan(path.unwrap_or_default(), mode)?;
         if let Some(program) = program {
-            Command::new(program)
+            let mut command = Command::new(program);
+            appimage::clean(&mut command);
+            command
                 .arg(url)
                 .stdin(Stdio::null())
                 .stdout(Stdio::null())

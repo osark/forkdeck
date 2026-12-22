@@ -1,4 +1,4 @@
-//! Reads the input as Go reads it. Go accepts a field name in any letter case.
+//! Reads the input. A field name is accepted in any letter case.
 //! For a repeated field, the last value wins. A later `null` clears only a list or `source`.
 
 use std::fmt;
@@ -141,7 +141,7 @@ pub(crate) const SESSION: Shape = Object(&[
     ("decisions", List(&DECISION)),
 ]);
 
-/// Go also folds the long s and the Kelvin sign to ASCII letters.
+/// This also folds the long s and the Kelvin sign to ASCII letters.
 fn fold(name: &str) -> String {
     name.chars()
         .map(|c| match c {

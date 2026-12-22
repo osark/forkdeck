@@ -1,5 +1,5 @@
 {
-  "schema": "decidemux/v1",
+  "schema": "forkdeck/v1",
   "title": "Phase 1 (Pilot) proposed items",
   "input": "pilot-plan-v2.pdf",
   "ticket": "none",

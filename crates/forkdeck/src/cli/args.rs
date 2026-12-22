@@ -1,6 +1,6 @@
-//! Arguments. `Flags` takes the forms of the Go `flag` package.
+//! Arguments. `Flags` takes `-name value`, `--name value`, and `--name=value`.
 
-use forkdeck_core::goquote::quote;
+use forkdeck_core::quoted::quote;
 
 /// The flags of `open`.
 #[derive(Debug, Default, PartialEq, Eq)]

@@ -1,4 +1,4 @@
-//! The stored files. Go and Forkdeck must write and read the same bytes (FR-014).
+//! The stored files. Each version must write and read the same bytes.
 
 use std::io::{self, Write};
 
@@ -32,7 +32,7 @@ mod sealed {
     }
 }
 
-/// Reads a stored value as Go does: field names in any case, unknown fields ignored.
+/// Reads a stored value: field names in any case, unknown fields ignored.
 pub fn read<T: Stored>(data: &[u8]) -> serde_json::Result<T> {
     let text = String::from_utf8_lossy(data);
     let node: Node = serde_json::from_str(&text)?;
@@ -40,7 +40,7 @@ pub fn read<T: Stored>(data: &[u8]) -> serde_json::Result<T> {
     Ok(Option::<T>::deserialize(value)?.unwrap_or_default())
 }
 
-/// Go writes these characters of a string as `\u` escapes.
+/// The stored format writes these characters of a string as `\u` escapes.
 struct GoFormatter<F>(F);
 
 impl<F: Formatter> Formatter for GoFormatter<F> {
@@ -92,12 +92,12 @@ fn write(value: &impl Serialize, f: impl Formatter) -> serde_json::Result<Vec<u8
     Ok(out)
 }
 
-/// One line of a jsonl file, as Go `json.Marshal`, with the newline.
+/// One line of a jsonl file: compact JSON with the newline.
 pub fn line(value: &impl Serialize) -> serde_json::Result<Vec<u8>> {
     write(value, CompactFormatter)
 }
 
-/// The content of session.json, as Go `json.MarshalIndent`, with the newline.
+/// The content of session.json: indented JSON with the newline.
 pub fn indented(value: &impl Serialize) -> serde_json::Result<Vec<u8>> {
     write(value, PrettyFormatter::new())
 }

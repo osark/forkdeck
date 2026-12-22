@@ -32,7 +32,7 @@ fn session_warnings() {
         ..Choice::default()
     };
     let mut s = Session {
-        schema: "decidemux/v1".into(),
+        schema: "forkdeck/v1".into(),
         title: "t".into(),
         input: "/home/alice/plan.md".into(),
         source: Some(Source {

@@ -68,7 +68,7 @@ impl ClaudeBackend {
         ClaudeBackend { cmd: cmd.into() }
     }
 
-    /// The binary, found as Go `exec.LookPath` finds it.
+    /// The binary, found on `PATH`.
     fn path(&self) -> Result<PathBuf, String> {
         let cmd = Path::new(&self.cmd);
         let executable = |p: &Path| {
@@ -82,7 +82,7 @@ impl ClaudeBackend {
             std::env::split_paths(&path)
                 .map(|dir| dir.join(cmd))
                 .find(|p| executable(p))
-                // Go refuses a match in a relative directory.
+                // Refuse a match in a relative directory.
                 .filter(|p| p.is_absolute())
         };
         found.ok_or_else(|| {
@@ -128,7 +128,7 @@ fn new_uuid() -> Result<String, String> {
     .join("-"))
 }
 
-/// The command lines of contracts/ai-backend.md: the first try, and the fallback.
+/// The command lines for claude: the first try, and the fallback.
 fn plan(req: &Request) -> Result<(Attempt, Option<Attempt>), String> {
     let ai_dir = req.session_dir.join("ai");
     let card = || write_card(&req.session_dir, &req.decision).map_err(|e| e.to_string());
@@ -235,7 +235,7 @@ async fn tail(mut from: impl AsyncReadExt + Unpin, to: Arc<Mutex<Vec<u8>>>) {
     }
 }
 
-/// The text that Go prints for a failed process.
+/// The text for a failed process.
 fn exit_text(status: ExitStatus) -> String {
     if let Some(code) = status.code() {
         return format!("exit status {code}");
@@ -263,7 +263,9 @@ async fn run(
     out: &mpsc::Sender<Event>,
     mut can_fallback: bool,
 ) -> Option<Event> {
-    let spawned = Command::new(bin)
+    let mut command = Command::new(bin);
+    crate::appimage::clean(command.as_std_mut());
+    let spawned = command
         .args(&a.args)
         .current_dir(&a.dir)
         // claude waits 3 seconds on an open stdin.

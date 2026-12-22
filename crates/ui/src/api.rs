@@ -1,4 +1,4 @@
-//! Fetch with the token and the event-stream reader (contracts/http-api.md).
+//! Fetch with the token and the event-stream reader.
 
 use forkdeck_core::api::{AnswerReq, AnswerResp, AskReq, AskResp, CloseReq, Seq, StateView};
 use forkdeck_core::model::ChatEntry;

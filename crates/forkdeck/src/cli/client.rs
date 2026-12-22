@@ -27,7 +27,9 @@ pub fn call(sock: &Path, cmd: &str, args: Value) -> io::Result<Value> {
 
 /// Starts `forkdeck serve` as a detached process. `serve` leaves the terminal itself.
 pub fn spawn_self(data_dir: &Path) -> io::Result<()> {
-    Command::new(std::env::current_exe()?)
+    let mut command = Command::new(crate::appimage::program()?);
+    crate::appimage::clean(&mut command);
+    command
         .arg("serve")
         .env("FORKDECK_DATA_DIR", data_dir)
         .stdin(Stdio::null())

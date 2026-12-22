@@ -64,7 +64,7 @@ struct Page {
 
 impl sock::Window for Page {
     /// GNOME on Wayland refuses `set_focus` on a mapped window. A window that maps again
-    /// gets the focus, so hide it first (research.md R5).
+    /// gets the focus, so hide it first.
     fn raise(&self) -> Result<(), String> {
         let w = &self.window;
         w.unminimize()

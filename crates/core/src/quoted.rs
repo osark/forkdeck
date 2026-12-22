@@ -1,16 +1,16 @@
-//! The `%q` format of Go (`strconv.Quote`). Rust `{:?}` differs for some characters.
+//! Quoted strings for messages and stored text. Rust `{:?}` differs for some characters.
 
 use std::fmt::Write;
 use std::sync::LazyLock;
 
 use regex::Regex;
 
-/// The characters that Go calls printable: letters, marks, numbers,
+/// The printable characters: letters, marks, numbers,
 /// punctuation, symbols, and the ASCII space.
 static PRINTABLE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^[\p{L}\p{M}\p{N}\p{P}\p{S} ]$").unwrap());
 
-/// Returns `s` in double quotes, escaped as Go escapes it.
+/// Returns `s` in double quotes, with escapes.
 pub fn quote(s: &str) -> String {
     let mut out = String::from("\"");
     for c in s.chars() {
@@ -39,7 +39,7 @@ pub fn quote(s: &str) -> String {
 mod tests {
     use super::quote;
 
-    // Each expected value is the output of Go `fmt.Sprintf("%q", in)`.
+    // Each expected value is fixed by the stored format.
     #[test]
     fn quotes_as_go_does() {
         let cases = [

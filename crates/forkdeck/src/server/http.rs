@@ -19,8 +19,8 @@ use forkdeck_core::api::{
     AiInfo, AnswerReq, AnswerResp, CloseReq, ErrorBody, Seq, SessionInfo, StateView,
 };
 use forkdeck_core::cascade::{self, ItemState};
-use forkdeck_core::goquote::quote;
 use forkdeck_core::model::Answer;
+use forkdeck_core::quoted::quote;
 use forkdeck_core::{ledger, stored};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
@@ -99,7 +99,7 @@ pub(super) fn session(server: &Server, id: &str) -> Result<Arc<std::sync::Mutex<
         .map_err(|_| ApiError::new(StatusCode::NOT_FOUND, "session not found"))
 }
 
-/// The first JSON value of the body, as the Go decoder reads it. An empty body and `null`
+/// The first JSON value of the body, read from the start. An empty body and `null`
 /// give the default.
 pub(super) fn read_body<T: Default + DeserializeOwned>(
     body: Result<Bytes, BytesRejection>,

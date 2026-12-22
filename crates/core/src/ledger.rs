@@ -8,9 +8,9 @@ use chrono::{DateTime, FixedOffset};
 use regex::Regex;
 
 use crate::cascade::{ItemState, State, changes, derive};
-use crate::gotime;
 use crate::mask::mask_string;
 use crate::model::{Answer, ChatEntry, Choice, Decision, Session};
+use crate::timefmt;
 
 const CONFLICT_SCAN_LINE: &str = "not run by the app; the agent runs it at read-back";
 const HANDOFF_SCAN_LINE: &str = "Run the full conflict scan on this ledger before you apply it.";
@@ -45,7 +45,7 @@ fn question(raw: &str) -> &str {
 }
 
 fn stamp(s: &str) -> String {
-    match gotime::parse(s) {
+    match timefmt::parse(s) {
         Some(t) => t.format("%Y-%m-%d %H:%M").to_string(),
         None => clean(s),
     }
@@ -105,7 +105,7 @@ pub fn render(s: &Session, answers: &[Answer], chats: &Chats) -> Vec<u8> {
 
     let started = match answers.iter().find(|a| a.action != "handoff") {
         Some(a) => {
-            // Go takes the first 10 bytes.
+            // Takes the first 10 bytes.
             let text = stamp(&a.at);
             String::from_utf8_lossy(&text.as_bytes()[..text.len().min(10)]).into_owned()
         }
@@ -183,7 +183,7 @@ pub fn render(s: &Session, answers: &[Answer], chats: &Chats) -> Vec<u8> {
             }
             _ => {}
         }
-        if let Some(t) = gotime::parse(&a.at) {
+        if let Some(t) = timefmt::parse(&a.at) {
             last_at.insert(id, t);
         }
     }
@@ -301,13 +301,13 @@ impl Block<'_> {
 
     /// The questions that the user asked between the last entry and this one.
     fn write_chat(&self, b: &mut String) {
-        // With no answer time, Go counts each question as later than the answer.
-        let Some(at) = gotime::parse(&self.a.at) else {
+        // With no answer time, each question counts as later than the answer.
+        let Some(at) = timefmt::parse(&self.a.at) else {
             return;
         };
         let mut asked = false;
         for c in self.chat.iter().filter(|c| c.role == "user") {
-            let Some(t) = gotime::parse(&c.at) else {
+            let Some(t) = timefmt::parse(&c.at) else {
                 continue;
             };
             if t > at || self.prev_at.is_some_and(|p| t <= p) {
@@ -317,7 +317,7 @@ impl Block<'_> {
             let _ = write!(
                 b,
                 "  - Asked AI ({}): \"{}\"",
-                gotime::in_zone_of(t, at).format("%H:%M"),
+                timefmt::in_zone_of(t, at).format("%H:%M"),
                 clean(question(&c.text))
             );
             for r in self.chat {

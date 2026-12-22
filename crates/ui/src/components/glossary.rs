@@ -128,7 +128,7 @@ pub fn Glossary(
                         class="term"
                         data-term=""
                         aria-haspopup="dialog"
-                        // The Go app keeps this value: a second click opens the popover again.
+                        // Keep this value: a second click opens the popover again.
                         aria-expanded="false"
                         aria-label=label
                         on:click=move |e| show(e, term.clone())

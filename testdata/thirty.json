@@ -1,5 +1,5 @@
 {
-  "schema": "decidemux/v1",
+  "schema": "forkdeck/v1",
   "title": "Thirty items, four levels",
   "input": "fixture",
   "decisions": [

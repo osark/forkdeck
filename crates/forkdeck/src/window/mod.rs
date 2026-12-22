@@ -1,4 +1,4 @@
-//! The native window (contracts/window.md).
+//! The native window.
 
 pub mod launch;
 pub mod run;

@@ -5,9 +5,9 @@ use std::io::{self, Write};
 use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
 
-use forkdeck_core::goquote::quote;
 use forkdeck_core::ledger::{self, Chats};
 use forkdeck_core::mask::mask_session;
+use forkdeck_core::quoted::quote;
 use forkdeck_core::validate::parse;
 use serde::Serialize;
 

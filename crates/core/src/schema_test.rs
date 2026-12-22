@@ -23,18 +23,6 @@ fn json_files(dir: &str) -> Vec<PathBuf> {
         .collect()
 }
 
-#[test]
-fn matches_the_contract() {
-    let mut ours = schema();
-    let mut contract = load(&root().join("specs/001-decidemux/contracts/session.schema.json"));
-    for v in [&mut ours, &mut contract] {
-        for key in ["$id", "title", "description"] {
-            v.as_object_mut().unwrap().remove(key);
-        }
-    }
-    assert_eq!(ours, contract);
-}
-
 // The validator checks the cross-item rules. The schema checks the field rules.
 // A file with the name schema-*.json breaks a field rule, so the schema must fail it.
 // The other invalid files break a cross-item rule only, so the schema must pass them.

@@ -5,9 +5,9 @@ use std::io::{self, Write};
 use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 
-use forkdeck_core::goquote::quote;
 use forkdeck_core::mask::mask_string;
 use forkdeck_core::model::Decision;
+use forkdeck_core::quoted::quote;
 
 /// The value of `--append-system-prompt` (R11, layer 1).
 pub const SYSTEM_PROMPT: &str = r#"You answer questions about one decision for a person who must decide.

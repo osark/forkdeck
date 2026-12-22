@@ -8,8 +8,8 @@ use std::path::{Path, PathBuf};
 use std::sync::{Mutex, MutexGuard};
 
 use chrono::{DateTime, TimeZone};
-use forkdeck_core::goquote::quote;
 use forkdeck_core::model::{Answer, ChatEntry, Session};
+use forkdeck_core::quoted::quote;
 use forkdeck_core::stored::{self, Stored};
 use serde::de::IgnoredAny;
 

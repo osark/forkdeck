@@ -1,5 +1,5 @@
 //! The JSON bodies of the HTTP API and of the events. The server and the UI share them.
-//! Go writes a map with sorted keys, so the fields of each such body are in name order.
+//! The wire format sorts the keys, so the fields of each such body are in name order.
 
 use std::collections::BTreeMap;
 

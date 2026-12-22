@@ -1,10 +1,10 @@
 //! The session types. Field order is the field order in the file.
-//! A missing field and a JSON `null` both give the default, as in Go.
+//! A missing field and a JSON `null` both give the default.
 
 use serde::{Deserialize, Deserializer, Serialize};
 
 /// The only accepted value of `Session::schema`.
-pub const SCHEMA_VERSION: &str = "decidemux/v1";
+pub const SCHEMA_VERSION: &str = "forkdeck/v1";
 
 pub(crate) fn nullable<'de, D, T>(d: D) -> Result<T, D::Error>
 where
@@ -149,7 +149,7 @@ pub struct Term {
     pub definition: String,
 }
 
-/// One choice of a decision. Go calls this type `Option`.
+/// One choice of a decision.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Choice {
@@ -159,7 +159,7 @@ pub struct Choice {
     pub label: String,
     #[serde(deserialize_with = "nullable")]
     pub summary: String,
-    /// `None` is written as `null`, as Go writes a nil slice.
+    /// `None` is written as `null`.
     #[serde(deserialize_with = "nullable_list")]
     pub blast_radius: Option<Vec<Row>>,
     #[serde(deserialize_with = "nullable")]

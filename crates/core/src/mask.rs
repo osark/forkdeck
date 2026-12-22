@@ -8,7 +8,7 @@ use crate::model::Session;
 
 const MASKED: &str = "[masked]";
 
-// The space class is the ASCII `\s` of Go.
+// The space class is the ASCII `\s`.
 static SECRETS: LazyLock<[(Regex, &str); 6]> = LazyLock::new(|| {
     [
         (

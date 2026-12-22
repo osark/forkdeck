@@ -3,13 +3,13 @@
 pub mod api;
 pub mod cascade;
 mod fold;
-pub mod goquote;
-pub mod gotime;
 pub mod ledger;
 pub mod mask;
 pub mod model;
+pub mod quoted;
 pub mod reply_check;
 pub mod stored;
+pub mod timefmt;
 pub mod validate;
 
 #[cfg(test)]

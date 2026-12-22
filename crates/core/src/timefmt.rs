@@ -1,10 +1,10 @@
-//! Times and durations in the Go formats.
+//! Times and durations in the stored formats.
 
 use std::time::Duration;
 
 use chrono::{DateTime, FixedOffset, Local, SecondsFormat, Utc};
 
-/// Reads an RFC 3339 time as Go does. Go refuses a space, a lower case letter, and second 60.
+/// Reads an RFC 3339 time. It refuses a space, a lower case letter, and second 60.
 pub fn parse(s: &str) -> Option<DateTime<FixedOffset>> {
     let b = s.as_bytes();
     if b.get(10) != Some(&b'T') || b.ends_with(b"z") || b.get(17..19) == Some(b"60") {
@@ -13,7 +13,7 @@ pub fn parse(s: &str) -> Option<DateTime<FixedOffset>> {
     DateTime::parse_from_rfc3339(s).ok()
 }
 
-/// `t` in the zone of `at`, as Go `t.In(at.Location())`. Go uses the local zone for a
+/// `t` in the zone of `at`. It uses the local zone for a
 /// parsed time that has the local offset, so a daylight saving change counts.
 pub fn in_zone_of(t: DateTime<FixedOffset>, at: DateTime<FixedOffset>) -> DateTime<FixedOffset> {
     if at.with_timezone(&Local).fixed_offset().offset() == at.offset() {
@@ -28,7 +28,7 @@ pub fn rfc3339_utc(t: DateTime<Utc>) -> String {
     t.to_rfc3339_opts(SecondsFormat::Secs, true)
 }
 
-/// A duration as Go prints it, for example `3m0s`.
+/// A duration in short form, for example `3m0s`.
 pub fn duration(d: Duration) -> String {
     let ns = d.as_nanos();
     // `value / unit` with no trailing zeros in the fraction.

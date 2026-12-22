@@ -10,6 +10,7 @@ pub mod app;
 pub mod args;
 pub mod client;
 pub mod focus;
+pub mod install;
 pub mod launcher;
 pub mod list;
 pub mod open;
@@ -33,7 +34,7 @@ mod show_test;
 #[cfg(test)]
 mod skill_test;
 
-/// Exit codes (contracts/cli.md).
+/// Exit codes.
 pub const EXIT_OK: u8 = 0;
 pub const EXIT_USAGE: u8 = 1;
 pub const EXIT_INVALID: u8 = 2;
@@ -51,6 +52,7 @@ commands:
   app    open the newest session
   serve  run the server
   skill  print the skill text
+  install  install for this user
 ";
 
 /// What the commands need from the outside. Tests replace each field.
@@ -128,10 +130,11 @@ pub fn run(args: &[String]) -> u8 {
         "list" => list::run,
         "focus" => focus::run,
         "skill" => skill::run,
+        "install" => install::run,
         _ => {
             eprintln!(
                 "forkdeck: unknown command {}",
-                forkdeck_core::goquote::quote(cmd)
+                forkdeck_core::quoted::quote(cmd)
             );
             eprint!("{USAGE}");
             return EXIT_USAGE;
