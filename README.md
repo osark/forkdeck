@@ -135,6 +135,12 @@ CAUTION: If a skill with the same name exists, this command overwrites its files
 
 Forkdeck keeps the sessions in `~/.local/share/forkdeck`. To use a different directory, set `FORKDECK_DATA_DIR`.
 
+## Thanks
+
+A shoutout to [draftmux](https://github.com/raine/draftmux) and its main developer, [Raine Virta](https://github.com/raine).
+Draftmux inspired Forkdeck: an agent opens a local window, and you work there together.
+The Forkdeck commands `open`, `show`, `list`, `focus`, `skill`, and `app` follow the draftmux design.
+
 ## License
 
 Forkdeck uses the Apache License 2.0. See `LICENSE`.
