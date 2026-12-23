@@ -13,7 +13,7 @@ jobs:
     # An old system here lets the AppImage run on old and new systems.
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check that the tag matches the version
         run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
       - name: Install the system libraries
@@ -23,8 +23,20 @@ jobs:
       - name: Install the build tools
         run: |
           rustup show active-toolchain || rustup toolchain install
-          cargo install trunk --version 0.22.3 --locked
-          cargo install tauri-cli --version 2.13.1 --locked
+          # Prebuilt tools. A build from source took 14 minutes.
+          # To change a version, change its URL and its SHA-256 sum together.
+          tools=$RUNNER_TEMP/tools
+          mkdir -p "$tools"
+          get() {
+            curl -fsSL --retry 3 -o "$tools/tool.tgz" "$1"
+            echo "$2  $tools/tool.tgz" | sha256sum -c -
+            tar -xzf "$tools/tool.tgz" -C "$tools"
+          }
+          get https://github.com/trunk-rs/trunk/releases/download/v0.22.3/trunk-x86_64-unknown-linux-gnu.tar.gz \
+            755255661b7742c87dcf7f966d71c5b0b36cc45ab937305f3a5d297c46f5e797
+          get https://github.com/tauri-apps/tauri/releases/download/tauri-cli-v2.13.1/cargo-tauri-x86_64-unknown-linux-gnu.tgz \
+            a7ce5f42f83c7c6d943b64497969a36d496ca7a10f5be1c4e231e4c29684a245
+          echo "$tools" >> "$GITHUB_PATH"
       - name: Test
         run: make test
       - name: Build the AppImage
