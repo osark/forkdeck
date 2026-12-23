@@ -10,6 +10,7 @@
     "active": true,
     "targets": ["appimage"],
     "category": "DeveloperTool",
+    "linux": { "deb": { "desktopTemplate": "../../packaging/appimage.desktop" } },
     "icon": ["icons/icon.png"]
   }
 }
